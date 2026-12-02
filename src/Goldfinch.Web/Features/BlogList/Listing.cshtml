@@ -33,7 +33,7 @@
 
 <div class="blog-page fadeup">
     <header class="blog-header">
-        <span class="mono-label mono-label--accent">~/blog</span>
+        <span class="mono-label mono-label--accent" data-markdown-exclude>~/blog</span>
         <h1 class="mono">@Model.Title</h1>
         <p>@Model.AllPostsCount @(Model.AllPostsCount == 1 ? "post" : "posts") on Xperience by Kentico, .NET, AI tooling, and building things with code.</p>
     </header>
@@ -155,10 +155,10 @@
                 <a class="post-card" href="@post.Url">
                     <div class="post-card__head">
                         <span class="post-card__dots"><span></span><span></span><span></span></span>
-                        <span class="post-card__filename">@post.Filename</span>
+                        <span class="post-card__filename" data-markdown-exclude>@post.Filename</span>
                         <span class="post-card__mins">@post.ReadingMinutes min</span>
                     </div>
-                    <div class="post-card__thumb">
+                    <div class="post-card__thumb" data-markdown-exclude>
                         <partial name="PartialViews/_PostCardDots" />
                         <span class="post-card__thumb-text mono">#post</span>
                     </div>
