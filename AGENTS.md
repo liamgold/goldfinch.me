@@ -21,5 +21,6 @@ Personal blog on Xperience by Kentico (.NET 10, ASP.NET Core MVC). Public repo: 
 - `--fg-dim` is the darkest allowed colour for visible text (WCAG AA).
 - Render icons with the `<icon>` tag helper. Add new icons to `IconTagHelper`, never inline SVG.
 - All JS is progressive enhancement: every page must work with JS disabled.
+- Pages are also served as markdown to AI agents (`Accept: text/markdown` or a `.md` URL). Add `data-markdown-exclude` to decorative text that isn't content, such as `~/path` labels, `// 01` section numbers and filenames.
 - Read `docs/design-handoff/` before making visual changes.
 - Building or changing a Page Builder widget? Use the `create-widget` skill (`.claude/skills/create-widget/SKILL.md`).
