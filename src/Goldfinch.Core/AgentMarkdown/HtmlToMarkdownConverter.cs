@@ -68,7 +68,8 @@ public class HtmlToMarkdownConverter : IHtmlToMarkdownConverter
             AppendJsonLd(output, jsonLd);
         }
 
-        return output.ToString();
+        // AppendLine uses the OS line ending; keep the output the same on Windows and Linux hosts.
+        return output.ToString().ReplaceLineEndings("\n");
     }
 
     private static void AppendFrontMatter(StringBuilder output, IDocument document)
@@ -81,7 +82,14 @@ public class HtmlToMarkdownConverter : IHtmlToMarkdownConverter
         };
 
         var present = fields.Where(field => field.Value is not null).ToList();
-        if (present.Count == 0)
+
+        // <meta name="agent:endpoint"> and friends become a nested agent: block (Search for Agents).
+        var agent = document.QuerySelectorAll("meta[name^='agent:']")
+            .Select(meta => (Key: meta.GetAttribute("name")!["agent:".Length..], Value: NullIfEmpty(meta.GetAttribute("content"))))
+            .Where(field => field.Key.Length > 0 && field.Value is not null)
+            .ToList();
+
+        if (present.Count == 0 && agent.Count == 0)
         {
             return;
         }
@@ -90,6 +98,15 @@ public class HtmlToMarkdownConverter : IHtmlToMarkdownConverter
         foreach (var (key, value) in present)
         {
             output.Append(key).Append(": ").AppendLine(YamlString(value!));
+        }
+
+        if (agent.Count > 0)
+        {
+            output.AppendLine("agent:");
+            foreach (var (key, value) in agent)
+            {
+                output.Append("  ").Append(key).Append(": ").AppendLine(YamlString(value!));
+            }
         }
 
         output.AppendLine("---").AppendLine();
@@ -110,7 +127,7 @@ public class HtmlToMarkdownConverter : IHtmlToMarkdownConverter
     }
 
     // Razor indentation leaks into the inline JSON-LD, so re-indent it consistently. The relaxed
-    // encoder writes apostrophes and non-ASCII characters as-is instead of '-style escapes.
+    // encoder writes apostrophes and non-ASCII characters as-is instead of \uXXXX escapes.
     // Leaves invalid JSON untouched.
     private static string FormatJson(string json)
     {

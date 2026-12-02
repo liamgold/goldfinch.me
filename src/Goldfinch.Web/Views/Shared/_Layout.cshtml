@@ -1,4 +1,5 @@
 @using Microsoft.AspNetCore.Mvc.Localization
+@using Goldfinch.Core.AgentSearch
 @using Kentico.Activities.Web.Mvc
 @using Kentico.OnlineMarketing.Web.Mvc
 @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
@@ -35,6 +36,12 @@
 
     <vc:canonical />
     <vc:seo />
+
+    @* Search for Agents: advertises the /.well-known/search endpoint to AI agents. *@
+    <meta name="agent:instructions" content="@AgentSearchConstants.INSTRUCTIONS">
+    <meta name="agent:endpoint" content="@(AgentSearchConstants.EndpointTemplate(new Uri(Context.Request.Scheme + "://" + Context.Request.Host)))">
+    <meta name="agent:method" content="@AgentSearchConstants.METHOD">
+    <meta name="agent:documentation" content="@AgentSearchConstants.DOCUMENTATION">
     @RenderSection("schema", required: false)
 </head>
 <body>
