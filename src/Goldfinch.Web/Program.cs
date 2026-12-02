@@ -148,6 +148,11 @@ app.UseForwardedHeaders();
 app.UseStaticFiles();
 // app.MapStaticAssets();
 
+// /blog/foo.md -> /blog/foo as markdown. Must rewrite the path before routing picks the page,
+// so routing is called explicitly here instead of being added implicitly at the very start.
+app.UseMarkdownUrlSuffix();
+app.UseRouting();
+
 app.UseAuthentication();
 
 if (builder.Environment.IsDevelopment())
@@ -185,6 +190,9 @@ if (!env.IsDevelopment())
 
 // Per-IP rate limiting for the public /api/ask endpoint.
 app.UseAskRateLimit();
+
+// Markdown for Agents: return pages as markdown to requests that send Accept: text/markdown.
+app.UseMarkdownNegotiation();
 
 app.Kentico().MapRoutes();
 

@@ -71,6 +71,15 @@
           "System.ClientModel": "1.16.0"
         }
       },
+      "ReverseMarkdown": {
+        "type": "Direct",
+        "requested": "[6.3.0, )",
+        "resolved": "6.3.0",
+        "contentHash": "h2GwfOpLAkONJa3ARH4VnhrJro7XcqTmI1z0d6LzXVto8Qm/8cmUO3cBm7nkN48rQfSPi2NpEPBKuPzSZr1LMg==",
+        "dependencies": {
+          "AngleSharp": "1.5.2"
+        }
+      },
       "Sidio.Sitemap.AspNetCore": {
         "type": "Direct",
         "requested": "[3.1.2, )",
@@ -1127,14 +1136,6 @@
         "type": "Transitive",
         "resolved": "1.18.0",
         "contentHash": "Dhzm5oughIY9EWckt2J1yXcEbXpki5WCL2q7prJoYxzH6C7jdkfGtPMTkUVZZ4AhjJKzQnlC+kLSIlmIVwC4Vw=="
-      },
-      "ReverseMarkdown": {
-        "type": "Transitive",
-        "resolved": "6.3.0",
-        "contentHash": "h2GwfOpLAkONJa3ARH4VnhrJro7XcqTmI1z0d6LzXVto8Qm/8cmUO3cBm7nkN48rQfSPi2NpEPBKuPzSZr1LMg==",
-        "dependencies": {
-          "AngleSharp": "1.5.2"
-        }
       },
       "Sidio.Sitemap.Core": {
         "type": "Transitive",

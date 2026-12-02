@@ -42,7 +42,7 @@
            + uncomment the <aside> block below when a content source is ready. *@
         <div class="hero-grid hero-grid--solo">
             <div>
-                <div class="hero-prompt mono"><span class="dollar">$ </span>whoami</div>
+                <div class="hero-prompt mono" data-markdown-exclude><span class="dollar">$ </span>whoami</div>
                 <h1 class="hero-h1 mono">
                     @if (!string.IsNullOrWhiteSpace(Model.Page?.Heading))
                     {
@@ -135,7 +135,7 @@
         <section class="container">
             <header class="section-header">
                 <div class="section-header__body">
-                    <span class="section-header__n">// 01</span>
+                    <span class="section-header__n" data-markdown-exclude>// 01</span>
                     <h2>Featured post</h2>
                     <p class="section-header__sub mono">Pinned. Start here.</p>
                 </div>
@@ -171,7 +171,7 @@
                             </g>
                         }
                     </svg>
-                    <span class="featured-card__pin mono"><icon name="pin" size="12" /> Pinned post</span>
+                    <span class="featured-card__pin mono" data-markdown-exclude><icon name="pin" size="12" /> Pinned post</span>
                 </div>
                 <div class="featured-card__body">
                     <div class="featured-card__meta">
@@ -190,7 +190,7 @@
                             }
                         </div>
                     }
-                    <div class="featured-card__cta">
+                    <div class="featured-card__cta" data-markdown-exclude>
                         <span>Read the post</span>
                         <icon name="arrowR" size="15" />
                     </div>
@@ -204,7 +204,7 @@
         <section class="container">
             <header class="section-header">
                 <div class="section-header__body">
-                    <span class="section-header__n">// 02</span>
+                    <span class="section-header__n" data-markdown-exclude>// 02</span>
                     <h2>Recent posts</h2>
                 </div>
                 <a class="section-link mono section-header__right" href="/blog">All posts <icon name="arrowR" size="14" /></a>
@@ -215,10 +215,10 @@
                     <a class="post-card" href="@post.Url">
                         <div class="post-card__head">
                             <span class="post-card__dots"><span></span><span></span><span></span></span>
-                            <span class="post-card__filename">@post.Filename</span>
+                            <span class="post-card__filename" data-markdown-exclude>@post.Filename</span>
                             <span class="post-card__mins">@post.ReadingMinutes min</span>
                         </div>
-                        <div class="post-card__thumb">
+                        <div class="post-card__thumb" data-markdown-exclude>
                             <partial name="PartialViews/_PostCardDots" />
                             <span class="post-card__thumb-text mono">#@FirstTag(post.Title)</span>
                         </div>
@@ -250,7 +250,7 @@
     <section class="container">
         <header class="section-header">
             <div class="section-header__body">
-                <span class="section-header__n">// 03</span>
+                <span class="section-header__n" data-markdown-exclude>// 03</span>
                 <h2>Browse by topic</h2>
                 <p class="section-header__sub mono">Filter the archive by topic.</p>
             </div>
