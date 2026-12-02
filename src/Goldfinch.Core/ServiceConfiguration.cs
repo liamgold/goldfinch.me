@@ -1,4 +1,5 @@
 using Goldfinch.Core.AgentMarkdown;
+using Goldfinch.Core.AgentSearch;
 using Goldfinch.Core.Ask;
 using Goldfinch.Core.BlogPosts;
 using Goldfinch.Core.ErrorPages;
@@ -29,6 +30,7 @@ public static class ServiceConfiguration
             .AddSingleton<ISitemapService, SitemapService>()
             .AddSingleton<WebScraperHtmlSanitizer>()
             .AddSingleton<IHtmlToMarkdownConverter, HtmlToMarkdownConverter>()
+            .AddSingleton<IAgentSearchService, AgentSearchService>()
             .AddSingleton<ILuceneBlogSearchService, LuceneBlogSearchService>();
 
         // Typed HttpClient used by the search indexing strategy to crawl rendered post bodies.
