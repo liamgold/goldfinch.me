@@ -21,7 +21,6 @@
   <ClassIconClass>xp-l-list-img-article</ClassIconClass>
   <ClassName>Goldfinch.BlogListing</ClassName>
   <ClassShortName>GoldfinchBlogListing</ClassShortName>
-  <ClassShowTemplateSelection>False</ClassShowTemplateSelection>
   <ClassTableName>Goldfinch_BlogListing</ClassTableName>
   <ClassType>Content</ClassType>
   <ClassWebPageHasUrl>True</ClassWebPageHasUrl>
