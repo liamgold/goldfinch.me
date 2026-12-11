@@ -58,7 +58,6 @@
   <ClassIconClass>xp-ban-sign</ClassIconClass>
   <ClassName>Goldfinch.ErrorPage</ClassName>
   <ClassShortName>GoldfinchErrorPage</ClassShortName>
-  <ClassShowTemplateSelection>False</ClassShowTemplateSelection>
   <ClassTableName>Goldfinch_ErrorPage</ClassTableName>
   <ClassType>Content</ClassType>
   <ClassWebPageHasUrl>True</ClassWebPageHasUrl>

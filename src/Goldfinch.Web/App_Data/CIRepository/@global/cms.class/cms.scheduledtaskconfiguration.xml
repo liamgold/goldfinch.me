@@ -58,7 +58,6 @@
     <GUID>1017a016-7671-4bca-a5b0-8ea84dae01fa</GUID>
     <ObjectType>cms.resource</ObjectType>
   </ClassResourceID>
-  <ClassShowTemplateSelection>False</ClassShowTemplateSelection>
   <ClassTableName>CMS_ScheduledTaskConfiguration</ClassTableName>
   <ClassType>Other</ClassType>
 </cms.class>

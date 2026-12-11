@@ -80,7 +80,6 @@
   <ClassIconClass>xp-doc</ClassIconClass>
   <ClassName>Goldfinch.BlogPost</ClassName>
   <ClassShortName>GoldfinchBlogPost</ClassShortName>
-  <ClassShowTemplateSelection>False</ClassShowTemplateSelection>
   <ClassTableName>Goldfinch_BlogPost</ClassTableName>
   <ClassType>Content</ClassType>
   <ClassWebPageHasUrl>True</ClassWebPageHasUrl>
