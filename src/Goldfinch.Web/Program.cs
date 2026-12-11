@@ -90,6 +90,9 @@ builder.Services.AddAskFeature(builder.Configuration);
 // Honour Cloudflare / App Service forwarded headers (real visitor IP + HTTPS scheme).
 builder.Services.AddForwardedHeadersConfiguration();
 
+// App Service health check (/health) and container warm-up probe, answered without a website channel.
+builder.Services.AddAppServiceProbes();
+
 // Storage path mapping — Azure Blob in production (assets + Lucene index), local filesystem otherwise.
 builder.Services.AddAppServiceStorage(env);
 
@@ -141,6 +144,10 @@ builder.Services.AddCustomStaticFilesConfiguration(builder.Configuration);
 var app = builder.Build();
 
 app.InitKentico();
+
+// App Service probes hit the instance's internal address, which isn't a website channel domain —
+// answer them before anything that needs a channel (Kentico, CSP, error pages, HTTPS redirect).
+app.UseAppServiceProbes();
 
 // Must run before anything that reads the client IP or request scheme (rate limiter, redirects).
 app.UseForwardedHeaders();
