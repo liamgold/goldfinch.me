@@ -21,7 +21,6 @@
   <ClassIconClass>xp-doc-inverted</ClassIconClass>
   <ClassName>Goldfinch.InnerPage</ClassName>
   <ClassShortName>GoldfinchInnerPage</ClassShortName>
-  <ClassShowTemplateSelection>False</ClassShowTemplateSelection>
   <ClassTableName>Goldfinch_InnerPage</ClassTableName>
   <ClassType>Content</ClassType>
   <ClassWebPageHasUrl>True</ClassWebPageHasUrl>

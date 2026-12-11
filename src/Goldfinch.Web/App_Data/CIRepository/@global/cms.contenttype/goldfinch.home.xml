@@ -41,7 +41,6 @@
   <ClassIconClass>xp-home</ClassIconClass>
   <ClassName>Goldfinch.Home</ClassName>
   <ClassShortName>GoldfinchHome</ClassShortName>
-  <ClassShowTemplateSelection>False</ClassShowTemplateSelection>
   <ClassTableName>Goldfinch_Home</ClassTableName>
   <ClassType>Content</ClassType>
   <ClassWebPageHasUrl>True</ClassWebPageHasUrl>
