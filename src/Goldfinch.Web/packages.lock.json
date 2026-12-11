@@ -96,9 +96,9 @@
       },
       "XperienceCommunity.CSP": {
         "type": "Direct",
-        "requested": "[5.0.1, )",
-        "resolved": "5.0.1",
-        "contentHash": "Amd6ggC8YFmvLJoG+Vr2rD4uEeyGNrISqX9CpLIopxZRPzjtjoc3yJBZBYC3EFeUvLlHHzwC876NVlGK9C9qtQ==",
+        "requested": "[5.0.2, )",
+        "resolved": "5.0.2",
+        "contentHash": "RdyN+0VFSKKRPZ8jUnzMvLTajo1gVaT+AsDlLrZz7fDuJrndBcu2v+cy0Migx8pZEVVniSmNkTN2b+yIfvXDuA==",
         "dependencies": {
           "Kentico.Xperience.Admin": "30.11.0"
         }
@@ -1149,21 +1149,21 @@
       "goldfinch.core": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.11.0, )",
+          "AngleSharp": "[1.11.1, )",
           "Kentico.Xperience.Admin": "[31.11.0, )",
           "Kentico.Xperience.Lucene": "[16.0.0, )",
           "Kentico.Xperience.WebApp": "[31.11.0, )",
           "Lucene.Net.Highlighter": "[4.8.0-beta00018, )",
           "OpenAI": "[2.15.0, )",
-          "ReverseMarkdown": "[6.3.0, )",
+          "ReverseMarkdown": "[6.4.1, )",
           "Sidio.Sitemap.AspNetCore": "[3.1.2, )"
         }
       },
       "AngleSharp": {
         "type": "CentralTransitive",
-        "requested": "[1.11.0, )",
-        "resolved": "1.11.0",
-        "contentHash": "1wEWfvt74q9RNAgWYLC9lfS1rT/CNfFw2rvjLJTaZEKRJ3qf35iTbwjH15VTQDwv48CjekHQIcVbxuD/GSiWcQ=="
+        "requested": "[1.11.1, )",
+        "resolved": "1.11.1",
+        "contentHash": "BskcFc5NYE33WUoUQyL3xOimeaWRlkV7pSdEfgVal20l9qoS/L1dwDBxug9nGVzWk7FF68HPtHWD6XgjrK1x3w=="
       },
       "Kentico.Xperience.Lucene": {
         "type": "CentralTransitive",
@@ -1196,9 +1196,9 @@
       },
       "ReverseMarkdown": {
         "type": "CentralTransitive",
-        "requested": "[6.3.0, )",
-        "resolved": "6.3.0",
-        "contentHash": "h2GwfOpLAkONJa3ARH4VnhrJro7XcqTmI1z0d6LzXVto8Qm/8cmUO3cBm7nkN48rQfSPi2NpEPBKuPzSZr1LMg==",
+        "requested": "[6.4.1, )",
+        "resolved": "6.4.1",
+        "contentHash": "Hyx3niqiOU6syLW7E1b4Tlkw29I8QvdNDwBVCTAtWJmzywdEF042+Z8vzw6FUAmuOEiCrpvm/e2KBZLpHy6sow==",
         "dependencies": {
           "AngleSharp": "1.5.2"
         }
