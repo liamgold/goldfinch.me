@@ -3,8 +3,8 @@ using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
 using Goldfinch.Core.AgentSearch;
+using Goldfinch.Core.Site;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
 
@@ -59,7 +59,7 @@ public class AgentSearchController : ControllerBase
 
         try
         {
-            var markdown = _agentSearchService.Search(query, new Uri(Request.GetEncodedUrl()), maxResults);
+            var markdown = _agentSearchService.Search(query, new Uri(SiteConstants.SITE_URL), maxResults);
 
             Response.Headers.CacheControl = "public, max-age=60";
             return Markdown(StatusCodes.Status200OK, markdown);
@@ -67,7 +67,8 @@ public class AgentSearchController : ControllerBase
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
             // Most likely the Lucene index is missing or still being built.
-            _logger.LogError(ex, "Agent search failed for query {Query}", query);
+            // Strip line breaks so a crafted query can't forge extra log entries.
+            _logger.LogError(ex, "Agent search failed for query {Query}", query.Replace("\r", " ").Replace("\n", " "));
 
             Response.Headers.RetryAfter = "60";
             return Markdown(StatusCodes.Status503ServiceUnavailable,

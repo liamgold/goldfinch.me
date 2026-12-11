@@ -1,3 +1,4 @@
+using Goldfinch.Core.Site;
 using CMS.ContentEngine;
 using CMS.ContentEngine.Internal;
 using Goldfinch.Core.Extensions;
@@ -73,7 +74,7 @@ public class SitemapService : ISitemapService
         foreach (var page in pages)
         {
             var pageUrl = await _urlRetriever.Retrieve(page);
-            var absoluteUrl = $"https://www.goldfinch.me{pageUrl.RelativePath.ToAbsolutePath()}";
+            var absoluteUrl = $"{SiteConstants.SITE_URL}{pageUrl.RelativePath.ToAbsolutePath()}";
 
             var metadata = ContentItemLanguageMetadataInfo.Provider.Get()
                 .WhereEquals(nameof(ContentItemLanguageMetadataInfo.ContentItemLanguageMetadataContentItemID), page.SystemFields.ContentItemID)

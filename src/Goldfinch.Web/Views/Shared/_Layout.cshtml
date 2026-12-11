@@ -39,7 +39,7 @@
 
     @* Search for Agents: advertises the /.well-known/search endpoint to AI agents. *@
     <meta name="agent:instructions" content="@AgentSearchConstants.INSTRUCTIONS">
-    <meta name="agent:endpoint" content="@(AgentSearchConstants.EndpointTemplate(new Uri(Context.Request.Scheme + "://" + Context.Request.Host)))">
+    <meta name="agent:endpoint" content="@AgentSearchConstants.ENDPOINT">
     <meta name="agent:method" content="@AgentSearchConstants.METHOD">
     <meta name="agent:documentation" content="@AgentSearchConstants.DOCUMENTATION">
     @RenderSection("schema", required: false)

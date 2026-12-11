@@ -1,4 +1,4 @@
-using System;
+using Goldfinch.Core.Site;
 
 namespace Goldfinch.Core.AgentSearch;
 
@@ -10,6 +10,11 @@ public static class AgentSearchConstants
 {
     public const string PATH = "/.well-known/search";
 
+    /// <summary>
+    /// The endpoint template, with the literal <c>{query}</c> placeholder agents replace.
+    /// </summary>
+    public const string ENDPOINT = $"{SiteConstants.SITE_URL}{PATH}?q={{query}}";
+
     public const string METHOD = "GET";
 
     public const string INSTRUCTIONS =
@@ -20,10 +25,4 @@ public static class AgentSearchConstants
 
     /// <summary>Body media types accepted by the <c>QUERY</c> method, sent in the <c>Accept-Query</c> header.</summary>
     public const string ACCEPT_QUERY = "text/plain, application/json";
-
-    /// <summary>
-    /// The endpoint template for a site, with the literal <c>{query}</c> placeholder agents replace.
-    /// </summary>
-    public static string EndpointTemplate(Uri siteUrl) =>
-        $"{siteUrl.GetLeftPart(UriPartial.Authority)}{PATH}?q={{query}}";
 }

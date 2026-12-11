@@ -1,3 +1,4 @@
+using Goldfinch.Core.Site;
 using CMS.ContentEngine;
 using CMS.Helpers;
 using Goldfinch.Core.Extensions;
@@ -103,7 +104,7 @@ public class BreadcrumbService : IBreadcrumbService
             breadcrumbs.Add(new Breadcrumb
             {
                 Name = documentName,
-                Url = $"https://www.goldfinch.me{url.RelativePath.ToAbsolutePath()}",
+                Url = $"{SiteConstants.SITE_URL}{url.RelativePath.ToAbsolutePath()}",
                 Position = position++,
             });
         }
@@ -111,7 +112,7 @@ public class BreadcrumbService : IBreadcrumbService
         breadcrumbs.Insert(0, new()
         {
             Name = "Home",
-            Url = "https://www.goldfinch.me/",
+            Url = $"{SiteConstants.SITE_URL}/",
             Position = 1,
         });
 

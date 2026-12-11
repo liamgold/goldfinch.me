@@ -1,4 +1,5 @@
 ﻿using Goldfinch.Core.SEO;
+using Goldfinch.Core.Site;
 using Goldfinch.Core.SEO.Constants;
 using Goldfinch.Core.SEO.Models;
 using Kentico.Content.Web.Mvc;
@@ -67,7 +68,7 @@ public class SEOViewComponent : ViewComponent
         var website = new WebSite
         {
             Name = "Liam Goldfinch",
-            Url = new Uri("https://www.goldfinch.me/")
+            Url = new Uri($"{SiteConstants.SITE_URL}/")
         };
 
         jsonLdList.Add(website.ToHtmlEscapedString());
@@ -75,7 +76,7 @@ public class SEOViewComponent : ViewComponent
         var author = new Person
         {
             Name = "Liam Goldfinch",
-            Url = new Uri("https://www.goldfinch.me/"),
+            Url = new Uri($"{SiteConstants.SITE_URL}/"),
             SameAs = SocialProfiles.All.Select(url => new Uri(url)).ToList(),
             HasOccupation = new Occupation
             {
@@ -94,7 +95,7 @@ public class SEOViewComponent : ViewComponent
         var blog = new Blog
         {
             Name = "Liam Goldfinch's Blog",
-            Url = new Uri("https://www.goldfinch.me/blog"),
+            Url = new Uri($"{SiteConstants.SITE_URL}/blog"),
             Description = "A blog by Liam Goldfinch covering various topics related to Kentico, web development, and related technology",
             Author = author
         };
