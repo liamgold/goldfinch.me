@@ -564,20 +564,20 @@
       },
       "Kentico.Xperience.Lucene.Admin": {
         "type": "Transitive",
-        "resolved": "15.0.6",
-        "contentHash": "CL4F/y2raiHCOMhEUnumS64Bnjb/lON1Mmm+BSZdNc1zumIjQ4E6PJ5eaqvlby7QWcPQR75409RYqwcFlxrmHw==",
+        "resolved": "16.0.0",
+        "contentHash": "33Hj3yZlpko/Ny9ELfpx3M4elere103+LI5Xnljh+0gHLkUfqxmyKxrCGk5D+laRtUdJkG2pMIHL4dhsXxNnfQ==",
         "dependencies": {
-          "Kentico.Xperience.Admin": "31.0.0",
-          "Kentico.Xperience.Lucene.Core": "15.0.6"
+          "Kentico.Xperience.Admin": "31.6.0",
+          "Kentico.Xperience.Lucene.Core": "16.0.0"
         }
       },
       "Kentico.Xperience.Lucene.Core": {
         "type": "Transitive",
-        "resolved": "15.0.6",
-        "contentHash": "wurdTnq993JDv2aJzx10UenLrqU4O+7kCf4wvpagDRzNW6W8KUcQLtE8x87D2mtIlQ0KEcy0DHZrgRqWcmE3Qw==",
+        "resolved": "16.0.0",
+        "contentHash": "VDt5OdoNHC4BQJq0lXxGZlSdg2GYI19Heau39uKb6NBz5UHFsRvQkije9dchQHs8ZWzZpQi7QYangRV8TiGnZQ==",
         "dependencies": {
-          "Kentico.Xperience.Core": "31.0.0",
-          "Lucene.Net": "4.8.0-beta00017",
+          "Kentico.Xperience.Core": "31.6.0",
+          "Lucene.Net": "4.8.0-beta00018",
           "Lucene.Net.Analysis.Common": "4.8.0-beta00017",
           "Lucene.Net.Facet": "4.8.0-beta00017"
         }
@@ -1151,7 +1151,7 @@
         "dependencies": {
           "AngleSharp": "[1.11.0, )",
           "Kentico.Xperience.Admin": "[31.11.0, )",
-          "Kentico.Xperience.Lucene": "[15.0.6, )",
+          "Kentico.Xperience.Lucene": "[16.0.0, )",
           "Kentico.Xperience.WebApp": "[31.11.0, )",
           "Lucene.Net.Highlighter": "[4.8.0-beta00018, )",
           "OpenAI": "[2.15.0, )",
@@ -1167,12 +1167,12 @@
       },
       "Kentico.Xperience.Lucene": {
         "type": "CentralTransitive",
-        "requested": "[15.0.6, )",
-        "resolved": "15.0.6",
-        "contentHash": "EgU36L9jcx4y5MpqCcZ8SMLlY7lrFZV3ct9shvPUiPszljaDckrkNn3rFd055RGhxmIisJtRyLk92Pvx9ZN/BA==",
+        "requested": "[16.0.0, )",
+        "resolved": "16.0.0",
+        "contentHash": "nRexx48lKXsWafJQ53wTZo7kRJ5gM760D33lu6c4xaOOC3B0HROfl7dnm2JA5WwePb7bL1EFy8Ju/EHd/cMQuw==",
         "dependencies": {
-          "Kentico.Xperience.Lucene.Admin": "15.0.6",
-          "Kentico.Xperience.Lucene.Core": "15.0.6"
+          "Kentico.Xperience.Lucene.Admin": "16.0.0",
+          "Kentico.Xperience.Lucene.Core": "16.0.0"
         }
       },
       "Lucene.Net.Highlighter": {

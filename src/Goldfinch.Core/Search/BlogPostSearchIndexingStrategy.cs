@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using CMS.ContentEngine;
 using CMS.Websites;
@@ -41,7 +42,10 @@ public class BlogPostSearchIndexingStrategy : DefaultLuceneIndexingStrategy
         _htmlSanitizer = htmlSanitizer;
     }
 
-    public override async Task<Document?> MapToLuceneDocumentOrNull(IIndexEventItemModel item)
+    public override async Task<Document?> MapToLuceneDocumentOrNull(
+        IIndexEventItemModel item,
+        LuceneDocumentMappingContext context,
+        CancellationToken cancellationToken)
     {
         // Only index BlogPost web pages; ignore everything else (and secured items).
         if (item is not IndexEventWebPageItemModel webPageItem ||
@@ -50,7 +54,7 @@ public class BlogPostSearchIndexingStrategy : DefaultLuceneIndexingStrategy
             return null;
         }
 
-        var page = await GetPage(webPageItem.ItemGuid, webPageItem.WebsiteChannelName, webPageItem.LanguageName);
+        var page = await GetPage(webPageItem.ItemGuid, webPageItem.WebsiteChannelName, webPageItem.LanguageName, cancellationToken);
         if (page is null)
         {
             return null;
@@ -64,7 +68,7 @@ public class BlogPostSearchIndexingStrategy : DefaultLuceneIndexingStrategy
         if (page.BlogPostTags?.Any() == true)
         {
             var tags = await _blogTagService.GetTagsByGuids(
-                page.BlogPostTags.Select(t => t.Identifier), webPageItem.LanguageName);
+                page.BlogPostTags.Select(t => t.Identifier), webPageItem.LanguageName, cancellationToken);
             tagSlugs = tags.Select(t => t.Name).ToArray();
         }
 
@@ -109,7 +113,7 @@ public class BlogPostSearchIndexingStrategy : DefaultLuceneIndexingStrategy
         return document;
     }
 
-    private async Task<BlogPost?> GetPage(Guid itemGuid, string channelName, string languageName)
+    private async Task<BlogPost?> GetPage(Guid itemGuid, string channelName, string languageName, CancellationToken cancellationToken)
     {
         var builder = new ContentItemQueryBuilder()
             .ForContentType(BlogPost.CONTENT_TYPE_NAME, config => config
@@ -119,7 +123,7 @@ public class BlogPostSearchIndexingStrategy : DefaultLuceneIndexingStrategy
                 .TopN(1))
             .InLanguage(languageName);
 
-        var result = await _queryExecutor.GetMappedWebPageResult<BlogPost>(builder);
+        var result = await _queryExecutor.GetMappedWebPageResult<BlogPost>(builder, cancellationToken: cancellationToken);
 
         return result.FirstOrDefault();
     }
