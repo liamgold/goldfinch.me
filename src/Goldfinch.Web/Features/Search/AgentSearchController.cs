@@ -17,7 +17,13 @@ namespace Goldfinch.Web.Features.Search;
 /// markdown, so agents can search the site instead of crawling it. <c>QUERY</c> is also accepted,
 /// with the query as a plain-text body or JSON <c>{"q": "…"}</c>.
 /// </summary>
+/// <remarks>
+/// Hidden from API discovery: the Management API builds its OpenAPI document from every
+/// controller, and Swashbuckle can't describe the <c>QUERY</c> method, so the document (and the
+/// Management API MCP tools generated from it) would fail.
+/// </remarks>
 [ApiController]
+[ApiExplorerSettings(IgnoreApi = true)]
 [Route(AgentSearchConstants.PATH)]
 public class AgentSearchController : ControllerBase
 {

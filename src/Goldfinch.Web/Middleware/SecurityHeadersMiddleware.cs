@@ -5,8 +5,20 @@ using Microsoft.AspNetCore.Http;
 
 namespace Goldfinch.Web.Middleware;
 
+/// <summary>
+/// Adds the security response headers. The Content-Security-Policy is managed in the CSP admin module.
+/// </summary>
 public class SecurityHeadersMiddleware
 {
+    /// <summary>
+    /// Denies browser features the site never uses. Features the YouTube embed asks for
+    /// (autoplay, fullscreen, encrypted-media, picture-in-picture, accelerometer, gyroscope,
+    /// clipboard-write) are left alone.
+    /// </summary>
+    internal const string PermissionsPolicy =
+        "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), "
+        + "midi=(), magnetometer=(), display-capture=()";
+
     private readonly RequestDelegate _next;
 
     public SecurityHeadersMiddleware(RequestDelegate next)
@@ -14,27 +26,27 @@ public class SecurityHeadersMiddleware
         _next = next;
     }
 
-    public async Task InvokeAsync(HttpContext context)
+    public Task InvokeAsync(HttpContext context)
     {
-        context.Response.Headers.Append("X-Frame-Options", "SAMEORIGIN");
+        // Set, not append: status code pages re-execute the pipeline for the same response,
+        // so this middleware can run twice per request.
+        var headers = context.Response.Headers;
+        headers.XFrameOptions = "SAMEORIGIN";
+        headers.XContentTypeOptions = "nosniff";
+        headers.StrictTransportSecurity = "max-age=31536000; includeSubDomains";
+        headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+        headers["Permissions-Policy"] = PermissionsPolicy;
 
-        context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
-
-        context.Response.Headers.Append("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-
-        context.Response.Headers.Append("Referrer-Policy", "no-referrer-when-downgrade");
-
-        await _next(context);
+        return _next(context);
     }
 }
 
 public static class SecurityHeadersMiddlewareExtensions
 {
     /// <summary>
-    ///     Add security headers (not-CSP) middleware.
+    /// Adds the security headers middleware. The CSP comes from the CSP admin module.
+    /// Register it before static files so CSS, JS and images get the headers too.
     /// </summary>
-    /// <param name="builder">The Microsoft.AspNetCore.Builder.IApplicationBuilder to add the middleware to.</param>
-    /// <returns></returns>
     public static IApplicationBuilder UseSecurityHeadersMiddleware(this IApplicationBuilder builder)
     {
         return builder.UseMiddleware<SecurityHeadersMiddleware>();

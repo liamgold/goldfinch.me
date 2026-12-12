@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "Goldfinch.Web": {
+    "https": {
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {
