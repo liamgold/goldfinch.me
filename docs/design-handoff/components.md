@@ -24,7 +24,7 @@ Each partial below corresponds to a well-defined region in the [bundled mock (`m
 - Middle: desktop nav (`Home`, `Blog`, `About`, `Speaking`) — real `<a>` links, active state via `aria-current="page"` on whichever matches the current route
 - Right: search trigger (`⌘K` button on desktop, search icon on mobile), hamburger button on mobile (`aria-expanded`, `aria-controls="mobile-drawer"`)
 - Mobile drawer lives here too (`aside#mobile-drawer`), hidden by default; toggled by `mobile-drawer.js`
-- Class hooks already in `styles.css`: `.nav-desktop`, `.search-desktop`, `.search-mobile`, `.menu-mobile`, `.brand-sub`, `.icon-btn`
+- Class hooks already in `styles.css`: `.nav-desktop`, `.search-desktop`, `.search-mobile`, `.menu-mobile`, `.brand-sub`, `.btn-icon` (renamed from `.icon-btn`, which clashes with Kentico's `[class^="icon-"]` admin styles in Page Builder)
 
 ### `_Footer.cshtml`
 - Three columns on desktop (`.footer-grid`), stacked on mobile
