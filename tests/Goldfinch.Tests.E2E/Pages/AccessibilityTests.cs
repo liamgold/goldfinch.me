@@ -151,11 +151,23 @@ public class AccessibilityTests : PlaywrightTestBase
     }
 
     [Fact]
-    public async Task LiveSearch_WithResults_HasNoSeriousViolations()
+    public async Task LiveSearch_WithHighlightedResult_HasNoSeriousViolations()
     {
         await GotoAsync($"{BaseUrl}/blog");
-        await Page!.Locator("[data-live-search]").FillAsync("xperience");
-        await Expect(Page!.Locator("[data-live-search-results] a.live-search-item").First).ToBeVisibleAsync();
+        var input = Page!.Locator("[data-live-search]");
+        await input.FillAsync("xperience");
+        await Expect(Page!.Locator("[data-live-search-results] [role='option']").First).ToBeVisibleAsync();
+        await input.PressAsync("ArrowDown");
+
+        await AssertNoSeriousViolationsAsync(() => Page!.Locator("form.blog-toolbar").RunAxe(Wcag22AA));
+    }
+
+    [Fact]
+    public async Task LiveSearch_NoResults_HasNoSeriousViolations()
+    {
+        await GotoAsync($"{BaseUrl}/blog");
+        await Page!.Locator("[data-live-search]").FillAsync("zzqxnoresults");
+        await Expect(Page!.Locator("form.blog-toolbar").GetByRole(AriaRole.Status)).ToHaveTextAsync("No results");
 
         await AssertNoSeriousViolationsAsync(() => Page!.Locator("form.blog-toolbar").RunAxe(Wcag22AA));
     }
