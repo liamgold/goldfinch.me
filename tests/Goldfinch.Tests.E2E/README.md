@@ -69,7 +69,8 @@ tests/Goldfinch.Tests.E2E/
 │   ├── MarkdownForAgentsTests.cs   # Agent features: see docs/agent-readiness.md
 │   ├── SearchForAgentsTests.cs
 │   ├── AgentDiscoveryTests.cs
-│   └── AppServiceProbeTests.cs     # /health and the App Service warm-up probe
+│   ├── AppServiceProbeTests.cs     # /health and the App Service warm-up probe
+│   └── SecurityHeadersTests.cs     # Security headers on pages, static files and 404s
 ├── PlaywrightTestBase.cs           # Base class for all tests
 └── README.md
 ```

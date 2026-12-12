@@ -1,12 +1,33 @@
-﻿using System.Threading.Tasks;
+﻿using System.Linq;
+using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
+using Microsoft.Net.Http.Headers;
 
 namespace Goldfinch.Web.Middleware;
 
+/// <summary>
+/// Adds the security response headers that aren't managed in the CSP admin module.
+/// </summary>
 public class SecurityHeadersMiddleware
 {
+    /// <summary>
+    /// Denies browser features the site never uses. Features the YouTube embed asks for
+    /// (autoplay, fullscreen, encrypted-media, picture-in-picture, accelerometer, gyroscope,
+    /// clipboard-write) are left alone.
+    /// </summary>
+    internal const string PermissionsPolicy =
+        "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), "
+        + "midi=(), magnetometer=(), display-capture=()";
+
+    /// <summary>
+    /// Directives the CSP admin module can't express. Sent as a second policy: browsers enforce
+    /// every policy they receive, so this only adds restrictions to the one the module sends.
+    /// </summary>
+    internal const string HardeningContentSecurityPolicy =
+        "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+
     private readonly RequestDelegate _next;
 
     public SecurityHeadersMiddleware(RequestDelegate next)
@@ -14,27 +35,40 @@ public class SecurityHeadersMiddleware
         _next = next;
     }
 
-    public async Task InvokeAsync(HttpContext context)
+    public Task InvokeAsync(HttpContext context)
     {
-        context.Response.Headers.Append("X-Frame-Options", "SAMEORIGIN");
+        // Set, not append: status code pages re-execute the pipeline for the same response,
+        // so this middleware can run twice per request.
+        var headers = context.Response.Headers;
+        headers.XFrameOptions = "SAMEORIGIN";
+        headers.XContentTypeOptions = "nosniff";
+        headers.StrictTransportSecurity = "max-age=31536000; includeSubDomains";
+        headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+        headers["Permissions-Policy"] = PermissionsPolicy;
 
-        context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
+        // The CSP module writes its header later in the pipeline, so add this policy as the
+        // response starts, alongside whatever the module sent.
+        context.Response.OnStarting(static state =>
+        {
+            var responseHeaders = (IHeaderDictionary)state;
+            if (!responseHeaders.ContentSecurityPolicy.Contains(HardeningContentSecurityPolicy))
+            {
+                responseHeaders.Append(HeaderNames.ContentSecurityPolicy, HardeningContentSecurityPolicy);
+            }
 
-        context.Response.Headers.Append("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+            return Task.CompletedTask;
+        }, headers);
 
-        context.Response.Headers.Append("Referrer-Policy", "no-referrer-when-downgrade");
-
-        await _next(context);
+        return _next(context);
     }
 }
 
 public static class SecurityHeadersMiddlewareExtensions
 {
     /// <summary>
-    ///     Add security headers (not-CSP) middleware.
+    /// Adds the security headers middleware (everything except the admin-managed CSP).
+    /// Register it before static files so CSS, JS and images get the headers too.
     /// </summary>
-    /// <param name="builder">The Microsoft.AspNetCore.Builder.IApplicationBuilder to add the middleware to.</param>
-    /// <returns></returns>
     public static IApplicationBuilder UseSecurityHeadersMiddleware(this IApplicationBuilder builder)
     {
         return builder.UseMiddleware<SecurityHeadersMiddleware>();

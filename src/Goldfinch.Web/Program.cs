@@ -158,6 +158,9 @@ app.UseAppServiceProbes();
 // Must run before anything that reads the client IP or request scheme (rate limiter, redirects).
 app.UseForwardedHeaders();
 
+// Before static files, so CSS, JS and images get the security headers too.
+app.UseSecurityHeadersMiddleware();
+
 app.UseStaticFiles();
 // app.MapStaticAssets();
 
@@ -192,8 +195,6 @@ app.UseCors();
 app.UseTrailingSlashMiddleware();
 
 app.UseXperienceCommunityCspManagement();
-
-app.UseSecurityHeadersMiddleware();
 
 if (!env.IsDevelopment())
 {
