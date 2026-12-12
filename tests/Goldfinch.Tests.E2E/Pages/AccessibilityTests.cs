@@ -44,18 +44,29 @@ public class AccessibilityTests : PlaywrightTestBase
     };
 
     // One URL per page template, plus the blog listing states that render different markup.
-    // Blog posts are covered by BlogPost_HasNoSeriousViolations.
+    public static readonly TheoryData<string> Pages =
+    [
+        "/",                            // Home page
+        "/about",                       // Inner page
+        "/speaking",                    // Public speaking page
+        "/this-page-does-not-exist",    // Error page (404)
+        "/blog",                        // Blog listing
+        "/blog?tag=kentico",            //   …filtered by tag
+        "/blog?page=2",                 //   …second page
+        "/blog?q=xperience",            //   …server-side search
+        "/blog?q=zzqxnoresults",        //   …empty state
+        "/blog?tag=no-such-tag",        //   …unknown tag banner
+    ];
+
+    // Posts that cover every widget between them. Update a slug if its post is renamed.
+    public static readonly TheoryData<string> PinnedPosts =
+    [
+        "/blog/creating-a-custom-module-in-xperience-by-kentico",   // Code block, video, image
+        "/blog/guest-appearance-on-ask-the-experts",                // YouTube video
+    ];
+
     [Theory]
-    [InlineData("/")]                           // Home page
-    [InlineData("/about")]                      // Inner page
-    [InlineData("/speaking")]                   // Public speaking page
-    [InlineData("/this-page-does-not-exist")]   // Error page (404)
-    [InlineData("/blog")]                       // Blog listing
-    [InlineData("/blog?tag=kentico")]           //   …filtered by tag
-    [InlineData("/blog?page=2")]                //   …second page
-    [InlineData("/blog?q=xperience")]           //   …server-side search
-    [InlineData("/blog?q=zzqxnoresults")]       //   …empty state
-    [InlineData("/blog?tag=no-such-tag")]       //   …unknown tag banner
+    [MemberData(nameof(Pages))]
     public async Task Page_HasNoSeriousViolations(string path)
     {
         await GotoAsync($"{BaseUrl}{path}");
@@ -63,13 +74,42 @@ public class AccessibilityTests : PlaywrightTestBase
         await AssertNoSeriousViolationsAsync(() => Page!.RunAxe(ExcludeDevTools, Wcag22AA));
     }
 
+    // At phone width the site shows different controls (hamburger, mobile search and Ask
+    // buttons) and hides others, and axe only checks what's rendered.
+    [Theory]
+    [MemberData(nameof(Pages))]
+    [MemberData(nameof(PinnedPosts))]
+    public async Task Page_AtPhoneWidth_HasNoSeriousViolations(string path)
+    {
+        await Page!.SetViewportSizeAsync(390, 844);
+        await GotoAsync($"{BaseUrl}{path}");
+
+        await AssertNoSeriousViolationsAsync(() => Page!.RunAxe(ExcludeDevTools, Wcag22AA));
+    }
+
+    // WCAG 1.4.10 Reflow: at 320px wide, content mustn't need sideways scrolling.
+    // Code blocks scroll inside their own region, so they don't count.
+    [Theory]
+    [MemberData(nameof(Pages))]
+    [MemberData(nameof(PinnedPosts))]
+    public async Task Page_At320px_DoesNotScrollSideways(string path)
+    {
+        await Page!.SetViewportSizeAsync(320, 640);
+        await GotoAsync($"{BaseUrl}{path}");
+
+        var widths = await Page!.EvaluateAsync<int[]>(
+            "() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]");
+
+        Assert.True(
+            widths[0] <= widths[1],
+            $"{path} is {widths[0]}px wide at a {widths[1]}px viewport, so it scrolls sideways.");
+    }
+
     private const string LatestPost = "latest";
 
-    // Pinned posts cover every widget between them. Update a slug if its post is renamed.
     [Theory]
-    [InlineData("/blog/creating-a-custom-module-in-xperience-by-kentico")]  // Code block, video, image
-    [InlineData("/blog/guest-appearance-on-ask-the-experts")]               // YouTube video
-    [InlineData(LatestPost)]                                                // Newest post, for new content
+    [MemberData(nameof(PinnedPosts))]
+    [InlineData(LatestPost)]    // Newest post, for new content
     public async Task BlogPost_HasNoSeriousViolations(string path)
     {
         if (path == LatestPost)
