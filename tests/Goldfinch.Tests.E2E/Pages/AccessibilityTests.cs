@@ -29,6 +29,10 @@ public class AccessibilityTests : PlaywrightTestBase
             Type = "tag",
             Values = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
         },
+
+        // Every iframe is a third-party embed (YouTube), whose markup changes outside our control.
+        // The iframe element itself, including its title, is still checked.
+        Iframes = false,
     };
 
     private static readonly string[] FailingImpacts = ["critical", "serious"];
@@ -103,6 +107,19 @@ public class AccessibilityTests : PlaywrightTestBase
         var dialog = Page!.GetByRole(AriaRole.Dialog, new() { Name = "Command palette" });
         await dialog.Locator(".palette-input").FillAsync("kentico");
         await Expect(dialog.Locator("a.palette-item[href^='/blog/']").First).ToBeVisibleAsync();
+
+        await AssertNoSeriousViolationsAsync(() => dialog.RunAxe(Wcag22AA));
+    }
+
+    [Fact]
+    public async Task CommandPalette_NoResults_HasNoSeriousViolations()
+    {
+        await GotoAsync($"{BaseUrl}/");
+        await Page!.Keyboard.PressAsync("Control+K");
+
+        var dialog = Page!.GetByRole(AriaRole.Dialog, new() { Name = "Command palette" });
+        await dialog.Locator(".palette-input").FillAsync("zzqxnoresults");
+        await Expect(dialog.GetByRole(AriaRole.Status)).ToHaveTextAsync("> no results");
 
         await AssertNoSeriousViolationsAsync(() => dialog.RunAxe(Wcag22AA));
     }

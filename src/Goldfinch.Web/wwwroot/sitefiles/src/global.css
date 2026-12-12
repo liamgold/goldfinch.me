@@ -2414,6 +2414,10 @@ a.pager-btn:hover {
   color: var(--fg-dim);
   font-size: 13px;
 }
+/* Always in the DOM so screen readers announce changes; takes no space when empty. */
+.palette-status:empty {
+  padding: 0;
+}
 .palette-item {
   width: 100%;
   text-align: left;
