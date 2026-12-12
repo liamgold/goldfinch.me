@@ -203,6 +203,19 @@ code.inline,
   color: var(--accent-hot);
 }
 
+/* Read by screen readers, not shown. For example, live region announcements. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Skip to content */
 .skip-link {
   position: absolute;
@@ -1444,7 +1457,6 @@ a.pager-btn:hover {
 }
 .pager-btn .muted {
   color: var(--fg-dim);
-  margin-right: 6px;
 }
 .pager-status {
   display: flex;
@@ -1714,11 +1726,18 @@ a.pager-btn:hover {
   line-height: 1.65;
   color: var(--fg-muted);
 }
-/* Scrolls independently of `pre` so the copy button (positioned against
-   `pre`) stays pinned to the corner instead of panning with the code. */
+/* The only scroll container in a code block. It scrolls independently of
+   `pre` so the copy button (positioned against `pre`) stays pinned to the
+   corner instead of panning with the code. It's focusable (tabindex="0") so
+   keyboard users can scroll long lines with the arrow keys. */
 .codeblock-scroll {
   display: block;
   overflow-x: auto;
+}
+/* The highlight.js theme makes `code` scroll too; keep scrolling on the
+   focusable wrapper instead. */
+.prose pre code.hljs {
+  overflow-x: visible;
 }
 .prose pre code {
   font-size: inherit;
@@ -2408,6 +2427,10 @@ a.pager-btn:hover {
   color: var(--fg-dim);
   font-size: 13px;
 }
+/* Always in the DOM so screen readers announce changes; takes no space when empty. */
+.palette-status:empty {
+  padding: 0;
+}
 .palette-item {
   width: 100%;
   text-align: left;
@@ -2508,7 +2531,8 @@ mark {
   border-bottom: 0;
 }
 .live-search-item:hover,
-.live-search-item:focus {
+.live-search-item:focus,
+.live-search-item.is-active {
   background: var(--bg-2);
   color: var(--fg);
   outline: none;

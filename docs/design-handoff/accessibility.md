@@ -19,7 +19,7 @@ Target: **WCAG 2.2 AA**. Lighthouse a11y score ≥ 95.
 - **Focus visible.** The `:focus-visible` ring in `styles.css` covers most; don't override per-element unless needed.
 - **Command palette**: `⌘K` / `Ctrl+K` opens. `↑↓` walk. `Enter` navigates. `Esc` closes. Focus returns to the opener.
 - **Mobile drawer**: Tab trap inside while open. `Esc` closes. Focus returns to hamburger.
-- **Blog toolbar search input**: `ArrowDown` from input moves focus into the results list; `ArrowUp` from first result returns to input.
+- **Blog toolbar search input**: a combobox, like the palette. Focus stays in the input. `↑↓` move the highlighted result (`ArrowUp` from the first returns to the typed text). `Enter` opens the highlighted result, or submits the search if none is highlighted. `Esc` clears and closes.
 - **TOC**: plain anchor links — browser handles the keyboard.
 
 ## ARIA
@@ -29,15 +29,18 @@ Target: **WCAG 2.2 AA**. Lighthouse a11y score ≥ 95.
 | Mobile drawer | `role="dialog"`, `aria-modal="true"`, `aria-labelledby` |
 | Hamburger button | `aria-expanded`, `aria-controls="mobile-drawer"` |
 | Command palette dialog | `role="dialog"`, `aria-modal="true"`, `aria-label="Command palette"` |
-| Palette input | `aria-controls="palette-listbox"`, `aria-activedescendant="palette-item-N"` |
-| Palette list | `role="listbox"` |
+| Palette input | `role="combobox"`, `aria-expanded="true"`, `aria-autocomplete="list"`, `aria-controls="palette-listbox"`, `aria-activedescendant="palette-item-N"` |
+| Palette list | `role="listbox"`, `aria-label="Results"` |
+| Palette status | `role="status"`, outside the listbox ("searching…", "no results") |
 | Palette item | `role="option"`, `aria-selected` |
 | Active tag chip | `aria-current="true"` |
 | Current page nav link | `aria-current="page"` |
 | Pagination prev/next | `aria-label="Newer posts"` / `aria-label="Older posts"` (buttons say "Newer" only by default) |
 | Disabled pager side | Render as `<span aria-disabled="true">`, not a disabled `<a>` |
 | Reading progress | `<progress>` element if possible, else `role="progressbar"` with `aria-valuenow` updated |
-| Live search results | `role="listbox"`, with results as `role="option"` |
+| Live search input | Set by JS (no dropdown without it): `role="combobox"`, `aria-expanded` (true while the dropdown shows), `aria-autocomplete="list"`, `aria-controls`, `aria-activedescendant` |
+| Live search results | `role="listbox"`, `aria-label="Results"`, with results as `role="option"` + `aria-selected`. Messages sit outside the listbox. |
+| Live search status | Visually hidden `role="status"`, outside the dropdown, announcing "N results" / "No results" |
 
 ## Color contrast
 

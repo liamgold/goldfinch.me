@@ -99,7 +99,7 @@
             @*
             <aside class="now-panel">
                 <div class="now-panel__head">
-                    <span class="post-card__dots"><span></span><span></span><span></span></span>
+                    <span class="post-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
                     <span class="now-panel__filename mono">now.md</span>
                     <span class="now-panel__updated mono">updated 2d ago</span>
                 </div>
@@ -214,11 +214,11 @@
                 {
                     <a class="post-card" href="@post.Url">
                         <div class="post-card__head">
-                            <span class="post-card__dots"><span></span><span></span><span></span></span>
-                            <span class="post-card__filename" data-markdown-exclude>@post.Filename</span>
+                            <span class="post-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                            <span class="post-card__filename" aria-hidden="true" data-markdown-exclude>@post.Filename</span>
                             <span class="post-card__mins">@post.ReadingMinutes min</span>
                         </div>
-                        <div class="post-card__thumb" data-markdown-exclude>
+                        <div class="post-card__thumb" aria-hidden="true" data-markdown-exclude>
                             <partial name="PartialViews/_PostCardDots" />
                             <span class="post-card__thumb-text mono">#@FirstTag(post.Title)</span>
                         </div>

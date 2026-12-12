@@ -70,7 +70,9 @@ tests/Goldfinch.Tests.E2E/
 │   ├── SearchForAgentsTests.cs
 │   ├── AgentDiscoveryTests.cs
 │   ├── AppServiceProbeTests.cs     # /health and the App Service warm-up probe
-│   └── SecurityHeadersTests.cs     # Security headers on pages, static files and 404s
+│   ├── SecurityHeadersTests.cs     # Security headers on pages, static files and 404s
+│   ├── AccessibilityTests.cs       # axe-core WCAG 2.2 AA scans: every template, modals, live search
+│   └── KeyboardAccessibilityTests.cs # Skip link, one h1/main, focus return, drawer focus trap
 ├── PlaywrightTestBase.cs           # Base class for all tests
 └── README.md
 ```

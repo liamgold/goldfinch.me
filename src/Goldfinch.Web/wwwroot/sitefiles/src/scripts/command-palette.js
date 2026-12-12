@@ -23,6 +23,7 @@
   let listEl = null;
   let inputEl = null;
   let countEl = null;
+  let statusEl = null;
 
   const DEFAULTS = [
     { kind: 'page', url: '/', title: 'Go to Home' },
@@ -45,11 +46,15 @@
               autocomplete="off"
               spellcheck="false"
               placeholder="Type a post or page…"
+              role="combobox"
               aria-label="Search posts and navigation"
-              aria-controls="palette-listbox">
-            <button class="palette-esc" type="button" aria-label="Close">ESC</button>
+              aria-controls="palette-listbox"
+              aria-expanded="true"
+              aria-autocomplete="list">
+            <button class="palette-esc" type="button" aria-label="Close, Esc">ESC</button>
           </div>
-          <div class="palette-list" role="listbox" id="palette-listbox"></div>
+          <div class="palette-status mono" role="status"></div>
+          <div class="palette-list" role="listbox" id="palette-listbox" aria-label="Results"></div>
           <div class="palette-footer mono">
             <span><kbd class="palette-kbd">↑</kbd><kbd class="palette-kbd">↓</kbd> move</span>
             <span><kbd class="palette-kbd">↵</kbd> select</span>
@@ -62,6 +67,7 @@
     inputEl = root.querySelector('.palette-input');
     listEl = root.querySelector('.palette-list');
     countEl = root.querySelector('.palette-count');
+    statusEl = root.querySelector('.palette-status');
     inputEl.value = state.q;
     inputEl.focus();
   };
@@ -70,21 +76,26 @@
     if (!listEl) return;
 
     const hasItems = state.items.length > 0;
-    let html = '';
-    if (state.loading) {
-      html = `<div class="palette-status mono">searching…</div>`;
-    } else if (!hasItems && state.q) {
-      html = `<div class="palette-status mono">&gt; no results</div>`;
-    } else if (hasItems) {
-      html = state.items.map((it, i) => renderItem(it, i)).join('');
+    const showItems = hasItems && !state.loading;
+
+    // Status text lives outside the listbox (which may only contain options),
+    // in a role="status" region so screen readers announce it.
+    if (statusEl) {
+      statusEl.textContent = state.loading
+        ? 'searching…'
+        : !hasItems && state.q ? '> no results' : '';
     }
-    listEl.innerHTML = html;
+    listEl.innerHTML = showItems ? state.items.map((it, i) => renderItem(it, i)).join('') : '';
 
     if (countEl) {
       countEl.textContent = `${state.items.length} result${state.items.length === 1 ? '' : 's'}`;
     }
     if (inputEl) {
-      inputEl.setAttribute('aria-activedescendant', hasItems ? `palette-item-${state.active}` : '');
+      if (showItems) {
+        inputEl.setAttribute('aria-activedescendant', `palette-item-${state.active}`);
+      } else {
+        inputEl.removeAttribute('aria-activedescendant');
+      }
     }
     listEl.querySelector(`[data-palette-idx="${state.active}"]`)?.scrollIntoView({ block: 'nearest' });
   };
@@ -141,7 +152,7 @@
     state.active = 0;
     state.loading = false;
     root.innerHTML = '';
-    inputEl = listEl = countEl = null;
+    inputEl = listEl = countEl = statusEl = null;
     openerEl?.focus();
     openerEl = null;
   };

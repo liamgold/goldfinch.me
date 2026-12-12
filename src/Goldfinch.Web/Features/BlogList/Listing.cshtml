@@ -48,7 +48,7 @@
                    autocomplete="off"
                    data-live-search
                    aria-label="Search posts" />
-            <div class="live-search-results" data-live-search-results hidden role="listbox" aria-live="polite"></div>
+            <div class="live-search-results" data-live-search-results hidden></div>
         </div>
         @if (!string.IsNullOrWhiteSpace(Model.ActiveTag))
         {
@@ -153,11 +153,11 @@
             {
                 <a class="post-card" href="@post.Url">
                     <div class="post-card__head">
-                        <span class="post-card__dots"><span></span><span></span><span></span></span>
-                        <span class="post-card__filename" data-markdown-exclude>@post.Filename</span>
+                        <span class="post-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="post-card__filename" aria-hidden="true" data-markdown-exclude>@post.Filename</span>
                         <span class="post-card__mins">@post.ReadingMinutes min</span>
                     </div>
-                    <div class="post-card__thumb" data-markdown-exclude>
+                    <div class="post-card__thumb" aria-hidden="true" data-markdown-exclude>
                         <partial name="PartialViews/_PostCardDots" />
                         <span class="post-card__thumb-text mono">#post</span>
                     </div>
@@ -190,14 +190,14 @@
                 {
                     <a class="pager-btn" href="@ToRelative(Model.PreviousUrl)" rel="prev" aria-label="Newer posts">
                         <icon name="arrowL" size="14" />
-                        <span><span class="muted">Newer</span><span class="pager-label-full">posts</span></span>
+                        <span><span class="muted">Newer</span><span class="pager-label-full"> posts</span></span>
                     </a>
                 }
                 else
                 {
                     <span class="pager-btn" aria-disabled="true">
                         <icon name="arrowL" size="14" />
-                        <span><span class="muted">Newer</span><span class="pager-label-full">posts</span></span>
+                        <span><span class="muted">Newer</span><span class="pager-label-full"> posts</span></span>
                     </span>
                 }
             </div>
@@ -211,14 +211,14 @@
                 @if (!string.IsNullOrWhiteSpace(Model.NextUrl))
                 {
                     <a class="pager-btn" href="@ToRelative(Model.NextUrl)" rel="next" aria-label="Older posts">
-                        <span><span class="muted">Older</span><span class="pager-label-full">posts</span></span>
+                        <span><span class="muted">Older</span><span class="pager-label-full"> posts</span></span>
                         <icon name="arrowR" size="14" />
                     </a>
                 }
                 else
                 {
                     <span class="pager-btn" aria-disabled="true">
-                        <span><span class="muted">Older</span><span class="pager-label-full">posts</span></span>
+                        <span><span class="muted">Older</span><span class="pager-label-full"> posts</span></span>
                         <icon name="arrowR" size="14" />
                     </span>
                 }
