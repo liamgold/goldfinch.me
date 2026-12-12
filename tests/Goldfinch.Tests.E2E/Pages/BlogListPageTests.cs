@@ -1,3 +1,5 @@
+using System.Linq;
+
 using Microsoft.Playwright;
 
 namespace Goldfinch.Tests.E2E.Pages;
@@ -48,6 +50,25 @@ public class BlogListPageTests : PlaywrightTestBase
         // Assert - The header nav always exists, so target the blog pagination specifically
         var pagination = Page.Locator("nav.blog-pagination");
         await Expect(pagination).ToBeVisibleAsync();
+    }
+
+    [Fact]
+    public async Task BlogListPage_SecondPageShowsDifferentPosts()
+    {
+        var firstPage = await PostLinksAsync("/blog");
+        var secondPage = await PostLinksAsync("/blog?page=2");
+
+        Assert.NotEmpty(firstPage);
+        Assert.NotEmpty(secondPage);
+        Assert.Empty(firstPage.Intersect(secondPage));
+    }
+
+    private async Task<string[]> PostLinksAsync(string path)
+    {
+        await Page!.GotoAsync($"{BaseUrl}{path}");
+
+        return (await Page.Locator("a.post-card").EvaluateAllAsync<string[]>("cards => cards.map(c => c.getAttribute('href'))"))
+            .ToArray();
     }
 
     [Fact]
