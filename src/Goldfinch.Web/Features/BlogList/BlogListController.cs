@@ -1,19 +1,24 @@
-using Goldfinch.Core.Site;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+
 using CMS.Websites;
 using CMS.Websites.Routing;
+
 using Goldfinch.Core.BlogPosts;
 using Goldfinch.Core.ContentTypes;
-using Goldfinch.Core.SEO.Constants;
 using Goldfinch.Core.Extensions;
+using Goldfinch.Core.SEO.Constants;
+using Goldfinch.Core.Site;
 using Goldfinch.Web.Features.BlogDetail;
 using Goldfinch.Web.Features.BlogList;
+
 using Kentico.Content.Web.Mvc;
 using Kentico.Content.Web.Mvc.Routing;
+
 using Microsoft.AspNetCore.Mvc;
+
 using Schema.NET;
 
 [assembly: RegisterWebPageRoute(
@@ -176,10 +181,26 @@ public class BlogListController : Controller
     private static string BuildPageUrl(string basePath, int page, string? tag, string? q, string? view)
     {
         var parts = new List<string>();
-        if (page > 1) parts.Add($"page={page}");
-        if (!string.IsNullOrWhiteSpace(tag)) parts.Add($"tag={Uri.EscapeDataString(tag)}");
-        if (!string.IsNullOrWhiteSpace(q)) parts.Add($"q={Uri.EscapeDataString(q)}");
-        if (view == "list") parts.Add("view=list");
+        if (page > 1)
+        {
+            parts.Add($"page={page}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(tag))
+        {
+            parts.Add($"tag={Uri.EscapeDataString(tag)}");
+        }
+
+        if (!string.IsNullOrWhiteSpace(q))
+        {
+            parts.Add($"q={Uri.EscapeDataString(q)}");
+        }
+
+        if (view == "list")
+        {
+            parts.Add("view=list");
+        }
+
         return parts.Count == 0 ? basePath : $"{basePath}?{string.Join('&', parts)}";
     }
 

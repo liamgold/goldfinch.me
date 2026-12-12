@@ -1,17 +1,20 @@
-using Goldfinch.Core.Site;
-using CMS.ContentEngine;
-using CMS.ContentEngine.Internal;
-using Goldfinch.Core.Extensions;
-using CMS.Helpers;
-using CMS.Websites;
-using CMS.Websites.Routing;
-using Goldfinch.Core.Caching;
-using Goldfinch.Core.ContentTypes;
-using Sidio.Sitemap.Core;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+
+using CMS.ContentEngine;
+using CMS.ContentEngine.Internal;
+using CMS.Helpers;
+using CMS.Websites;
+using CMS.Websites.Routing;
+
+using Goldfinch.Core.Caching;
+using Goldfinch.Core.ContentTypes;
+using Goldfinch.Core.Extensions;
+using Goldfinch.Core.Site;
+
+using Sidio.Sitemap.Core;
 
 namespace Goldfinch.Core.Sitemap;
 

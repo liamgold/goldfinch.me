@@ -1,6 +1,7 @@
-using Sidio.Sitemap.Core;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+
+using Sidio.Sitemap.Core;
 
 namespace Goldfinch.Core.Sitemap;
 

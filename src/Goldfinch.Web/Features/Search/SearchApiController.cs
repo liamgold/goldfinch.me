@@ -3,9 +3,12 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
+
 using Goldfinch.Core.BlogPosts;
 using Goldfinch.Core.Search;
+
 using Kentico.Content.Web.Mvc.Routing;
+
 using Microsoft.AspNetCore.Mvc;
 
 namespace Goldfinch.Web.Features.Search;

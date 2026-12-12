@@ -1,11 +1,14 @@
-﻿using Goldfinch.Core.SEO.Constants;
+﻿using System;
+using System.Threading.Tasks;
+
+using Goldfinch.Core.SEO.Constants;
 using Goldfinch.Core.SEO.Models;
+
 using Kentico.Content.Web.Mvc;
+
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.AspNetCore.Mvc;
-using System;
-using System.Threading.Tasks;
 
 namespace Goldfinch.Web.Components.ViewComponents.Canonical;
 

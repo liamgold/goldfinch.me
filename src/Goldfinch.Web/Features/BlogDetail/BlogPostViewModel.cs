@@ -1,11 +1,13 @@
-using CMS.Websites;
-using Goldfinch.Core.BlogPosts;
-using Goldfinch.Core.ContentTypes;
-using Goldfinch.Web.Features.BlogList;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+
+using CMS.Websites;
+
+using Goldfinch.Core.BlogPosts;
+using Goldfinch.Core.ContentTypes;
+using Goldfinch.Web.Features.BlogList;
 
 namespace Goldfinch.Web.Features.BlogDetail;
 
@@ -66,9 +68,17 @@ public class BlogPostViewModel
     /// </summary>
     public static string FilenameFromUrl(string? url)
     {
-        if (string.IsNullOrWhiteSpace(url)) return "post.md";
+        if (string.IsNullOrWhiteSpace(url))
+        {
+            return "post.md";
+        }
+
         var lastSegment = url.TrimEnd('/').Split('/').LastOrDefault();
-        if (string.IsNullOrWhiteSpace(lastSegment)) return "post.md";
+        if (string.IsNullOrWhiteSpace(lastSegment))
+        {
+            return "post.md";
+        }
+
         return $"{lastSegment}.md";
     }
 }

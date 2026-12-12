@@ -1,15 +1,19 @@
-﻿using Goldfinch.Core.SEO;
-using Goldfinch.Core.Site;
-using Goldfinch.Core.SEO.Constants;
-using Goldfinch.Core.SEO.Models;
-using Kentico.Content.Web.Mvc;
-using Microsoft.AspNetCore.Http.Extensions;
-using Microsoft.AspNetCore.Mvc;
-using Schema.NET;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+
+using Goldfinch.Core.SEO;
+using Goldfinch.Core.SEO.Constants;
+using Goldfinch.Core.SEO.Models;
+using Goldfinch.Core.Site;
+
+using Kentico.Content.Web.Mvc;
+
+using Microsoft.AspNetCore.Http.Extensions;
+using Microsoft.AspNetCore.Mvc;
+
+using Schema.NET;
 
 namespace Goldfinch.Web.Components.ViewComponents.SEO;
 

@@ -1,4 +1,5 @@
 using Microsoft.Playwright;
+
 using static Microsoft.Playwright.Assertions;
 
 namespace Goldfinch.Tests.E2E;
@@ -41,11 +42,20 @@ public abstract class PlaywrightTestBase : IAsyncLifetime
     public async ValueTask DisposeAsync()
     {
         if (Page != null)
+        {
             await Page.CloseAsync();
+        }
+
         if (Context != null)
+        {
             await Context.CloseAsync();
+        }
+
         if (_browser != null)
+        {
             await _browser.CloseAsync();
+        }
+
         _playwright?.Dispose();
     }
 }

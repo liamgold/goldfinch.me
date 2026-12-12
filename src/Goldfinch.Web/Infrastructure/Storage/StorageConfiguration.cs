@@ -1,6 +1,8 @@
 using CMS.IO;
+
 using Kentico.Xperience.AzureStorage;
 using Kentico.Xperience.Lucene.Core.Store;
+
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
@@ -11,7 +13,7 @@ public static class StorageConfiguration
 {
     // Built once and used for both the path registration and the CreateProviderForPath
     // comparison — the strings must be identical or the container override silently won't apply.
-    private static readonly string _luceneIndexPath = $"~/{LuceneStorageConstants.LUCENE_INDEX_PATH}/";
+    private static readonly string LuceneIndexPath = $"~/{LuceneStorageConstants.LUCENE_INDEX_PATH}/";
 
     private const string AssetsContainerName = "assetscontainer";
     private const string LuceneContainerName = "lucene";
@@ -26,7 +28,7 @@ public static class StorageConfiguration
     /// <param name="environment">The web hosting environment; mapping only activates in production.</param>
     public static IServiceCollection AddAppServiceStorage(this IServiceCollection serviceCollection, IWebHostEnvironment environment)
     {
-        serviceCollection.AddStoragePathRegistration(_luceneIndexPath, PathType.SharedPersistent);
+        serviceCollection.AddStoragePathRegistration(LuceneIndexPath, PathType.SharedPersistent);
 
         return serviceCollection.AddAppServiceStoragePathMapping(options =>
         {
@@ -37,7 +39,7 @@ public static class StorageConfiguration
 
             options.CreateProviderForPath = pathRegistration =>
             {
-                if (pathRegistration.RegisteredPath == _luceneIndexPath)
+                if (pathRegistration.RegisteredPath == LuceneIndexPath)
                 {
                     return AzureStorageProvider.Create(LuceneContainerName, publicExternalFolderObject: false);
                 }

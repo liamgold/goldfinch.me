@@ -1,13 +1,17 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+
 using CMS.Websites;
+
 using Goldfinch.Core.BlogPosts;
 using Goldfinch.Core.SiteStats;
 using Goldfinch.Web.Features.BlogDetail;
 using Goldfinch.Web.Features.BlogList;
+
 using Kentico.Content.Web.Mvc;
 using Kentico.Content.Web.Mvc.Routing;
+
 using Microsoft.AspNetCore.Mvc;
 
 namespace Goldfinch.Web.Features.Home;
@@ -116,7 +120,11 @@ public class HomePageViewComponent : ViewComponent
         System.Collections.Generic.IEnumerable<CMS.ContentEngine.TagReference>? tagRefs,
         string languageName)
     {
-        if (tagRefs == null || !tagRefs.Any()) return [];
+        if (tagRefs == null || !tagRefs.Any())
+        {
+            return [];
+        }
+
         var guids = tagRefs.Select(t => t.Identifier).ToList();
         var tags = await _blogTagService.GetTagsByGuids(guids, languageName);
         return tags.Select(t => new BlogTagViewModel(t.Name, t.Title, 0)).ToList();

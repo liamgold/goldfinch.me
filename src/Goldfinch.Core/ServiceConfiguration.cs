@@ -7,6 +7,7 @@ using Goldfinch.Core.PublicSpeaking;
 using Goldfinch.Core.Search;
 using Goldfinch.Core.SEO;
 using Goldfinch.Core.Sitemap;
+
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Goldfinch.Core;

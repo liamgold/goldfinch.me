@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Text.RegularExpressions;
+
 using AngleSharp.Html.Parser;
 
 namespace Goldfinch.Core.Search;

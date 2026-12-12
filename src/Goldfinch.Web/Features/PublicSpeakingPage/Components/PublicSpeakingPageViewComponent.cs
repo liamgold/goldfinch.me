@@ -1,8 +1,11 @@
+using System.Threading.Tasks;
+
 using Goldfinch.Core.PublicSpeaking;
 using Goldfinch.Core.SEO;
+
 using Kentico.Content.Web.Mvc;
+
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace Goldfinch.Web.Features.PublicSpeakingPage;
 

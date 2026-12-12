@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+
 using Goldfinch.Core.Ask.Models;
 using Goldfinch.Core.Search;
 

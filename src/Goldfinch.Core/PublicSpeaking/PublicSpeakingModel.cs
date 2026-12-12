@@ -1,5 +1,6 @@
-﻿using Goldfinch.Core.ContentTypes;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+
+using Goldfinch.Core.ContentTypes;
 
 namespace Goldfinch.Core.PublicSpeaking;
 

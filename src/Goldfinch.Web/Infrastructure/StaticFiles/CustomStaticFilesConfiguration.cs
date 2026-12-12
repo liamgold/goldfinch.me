@@ -1,15 +1,16 @@
+using System;
+using System.Collections.Generic;
+
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.StaticFiles;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
 
 namespace Goldfinch.Web.Infrastructure.StaticFiles;
 
 public static class CustomStaticFilesConfiguration
 {
-    private static readonly IReadOnlyCollection<string> _staticPaths =
+    private static readonly IReadOnlyCollection<string> StaticPaths =
     [
         "/sitefiles/dist/assets",
         "/fonts",
@@ -44,7 +45,7 @@ public static class CustomStaticFilesConfiguration
                     return;
                 }
 
-                foreach (var path in _staticPaths)
+                foreach (var path in StaticPaths)
                 {
                     if (context.Context.Request.Path.StartsWithSegments(path, StringComparison.OrdinalIgnoreCase))
                     {

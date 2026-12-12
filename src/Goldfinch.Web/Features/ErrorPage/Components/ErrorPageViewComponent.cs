@@ -1,8 +1,11 @@
+using System.Threading.Tasks;
+
 using Goldfinch.Core.ErrorPages;
+
 using Kentico.Content.Web.Mvc;
+
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace Goldfinch.Web.Features.ErrorPage;
 
