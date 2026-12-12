@@ -31,6 +31,14 @@ public class PublicSpeakingService : IPublicSpeakingService
     {
         return await _progressiveCache.LoadAsync(async (cs) =>
         {
+            // The talks are reusable items, not children of the page, so depend on them by type:
+            // adding, editing or deleting a talk then shows straight away instead of after the hour.
+            cs.CacheDependency = CacheHelper.GetCacheDependency(
+            [
+                $"webpageitem|byid|{webPageItemID}",
+                $"contentitem|bycontenttype|{SpeakingEngagement.CONTENT_TYPE_NAME}",
+            ]);
+
             var queryBuilder = new ContentItemQueryBuilder()
                 .ForContentType(PublicSpeakingPage.CONTENT_TYPE_NAME, queryParameters => queryParameters
                     .ForWebsite(_websiteChannelContext.WebsiteChannelName)
