@@ -1,7 +1,9 @@
-using Goldfinch.Core.SEO.Models;
-using Kentico.Content.Web.Mvc;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+
+using Goldfinch.Core.SEO.Models;
+
+using Kentico.Content.Web.Mvc;
 
 namespace Goldfinch.Core.SEO;
 

@@ -1,8 +1,11 @@
-﻿using Goldfinch.Core.ContentTypes;
+﻿using System.Threading.Tasks;
+
+using Goldfinch.Core.ContentTypes;
 using Goldfinch.Core.SEO.Models;
+
 using Kentico.Content.Web.Mvc;
+
 using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
 
 namespace Goldfinch.Web.Components.ViewComponents.PageTitle;
 

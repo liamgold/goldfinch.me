@@ -2,7 +2,9 @@ using Goldfinch.Web.Components.Shared;
 using Goldfinch.Web.Components.Widgets.Base;
 using Goldfinch.Web.Components.Widgets.YouTubeVideo;
 using Goldfinch.Web.Extensions;
+
 using Kentico.PageBuilder.Web.Mvc;
+
 using Microsoft.AspNetCore.Mvc;
 
 [assembly: RegisterWidget(

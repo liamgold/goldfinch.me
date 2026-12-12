@@ -1,12 +1,13 @@
-﻿using Microsoft.AspNetCore.Builder;
+﻿using System;
+using System.Linq;
+using System.Threading.Tasks;
+
+using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Goldfinch.Web.Middleware;
 
@@ -82,7 +83,7 @@ public sealed class TrailingSlashMiddleware
         {
             // Build safe relative URL
             var target = UriHelper.BuildRelative(pathBase, newPath, query);
-            
+
             // Enhanced safety check - ensure the target is truly relative and safe
             if (!Uri.TryCreate(target, UriKind.Relative, out var uri))
             {

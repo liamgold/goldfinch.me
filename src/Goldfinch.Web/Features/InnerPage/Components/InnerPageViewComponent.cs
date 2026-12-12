@@ -1,6 +1,8 @@
-using Kentico.Content.Web.Mvc;
-using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
+
+using Kentico.Content.Web.Mvc;
+
+using Microsoft.AspNetCore.Mvc;
 
 namespace Goldfinch.Web.Features.InnerPage;
 

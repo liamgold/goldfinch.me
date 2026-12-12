@@ -1,5 +1,6 @@
-using Goldfinch.Core.ContentTypes;
 using System.Threading.Tasks;
+
+using Goldfinch.Core.ContentTypes;
 
 namespace Goldfinch.Core.ErrorPages;
 

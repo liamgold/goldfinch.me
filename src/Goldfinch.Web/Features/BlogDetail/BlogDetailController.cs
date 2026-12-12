@@ -1,18 +1,23 @@
-﻿using CMS.Websites;
-using Goldfinch.Core.Site;
-using Goldfinch.Core.BlogPosts;
-using Goldfinch.Core.ContentTypes;
-using Goldfinch.Core.SEO.Constants;
-using Goldfinch.Web.Features.BlogDetail;
-using Goldfinch.Web.Features.BlogList;
-using Kentico.Content.Web.Mvc;
-using Kentico.Content.Web.Mvc.Routing;
-using Microsoft.AspNetCore.Mvc;
-using Schema.NET;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+
+using CMS.Websites;
+
+using Goldfinch.Core.BlogPosts;
+using Goldfinch.Core.ContentTypes;
+using Goldfinch.Core.SEO.Constants;
+using Goldfinch.Core.Site;
+using Goldfinch.Web.Features.BlogDetail;
+using Goldfinch.Web.Features.BlogList;
+
+using Kentico.Content.Web.Mvc;
+using Kentico.Content.Web.Mvc.Routing;
+
+using Microsoft.AspNetCore.Mvc;
+
+using Schema.NET;
 
 [assembly: RegisterWebPageRoute(
     contentTypeName: BlogPost.CONTENT_TYPE_NAME,

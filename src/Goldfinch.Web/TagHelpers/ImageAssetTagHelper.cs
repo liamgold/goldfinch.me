@@ -1,7 +1,9 @@
-using CMS.ContentEngine;
-using Microsoft.AspNetCore.Razor.TagHelpers;
 using System.Collections.Generic;
 using System.Linq;
+
+using CMS.ContentEngine;
+
+using Microsoft.AspNetCore.Razor.TagHelpers;
 
 namespace Goldfinch.Web.TagHelpers;
 
@@ -11,7 +13,7 @@ public class ImageAssetTagHelper : TagHelper
     public const string ATTRIBUTE_IMAGE = "gf-image-asset";
     private const int MAX_DISPLAY_SIZE = 1000;
 
-    private static readonly Dictionary<string, int> standardVariants = new()
+    private static readonly Dictionary<string, int> StandardVariants = new()
     {
         { "480Width", 480 },
         { "800Width", 800 },
@@ -60,7 +62,7 @@ public class ImageAssetTagHelper : TagHelper
         var srcsetParts = new List<string>();
 
         // Process variants in order, skipping those larger than the original
-        foreach (var (variantName, maxWidth) in standardVariants.OrderBy(kvp => kvp.Value))
+        foreach (var (variantName, maxWidth) in StandardVariants.OrderBy(kvp => kvp.Value))
         {
             // Skip variants that would be larger than the original image
             if (maxWidth >= originalWidth)

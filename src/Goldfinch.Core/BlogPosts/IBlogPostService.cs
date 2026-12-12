@@ -1,7 +1,8 @@
-using Goldfinch.Core.ContentTypes;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+
+using Goldfinch.Core.ContentTypes;
 
 namespace Goldfinch.Core.BlogPosts;
 

@@ -1,9 +1,3 @@
-using Goldfinch.Core.Site;
-using CMS.Websites;
-using Goldfinch.Core.Extensions;
-using Goldfinch.Core.BlogPosts;
-using Kentico.Content.Web.Mvc.Routing;
-using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -12,6 +6,16 @@ using System.ServiceModel.Syndication;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
+
+using CMS.Websites;
+
+using Goldfinch.Core.BlogPosts;
+using Goldfinch.Core.Extensions;
+using Goldfinch.Core.Site;
+
+using Kentico.Content.Web.Mvc.Routing;
+
+using Microsoft.AspNetCore.Mvc;
 
 namespace Goldfinch.Web.Features.SEO;
 

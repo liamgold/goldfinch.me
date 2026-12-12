@@ -1,6 +1,8 @@
 using Goldfinch.Web.Components.Sections.ContentSection;
 using Goldfinch.Web.Components.Shared;
+
 using Kentico.PageBuilder.Web.Mvc;
+
 using Microsoft.AspNetCore.Mvc;
 
 [assembly: RegisterSection(

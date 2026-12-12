@@ -1,4 +1,5 @@
 using CMS.EmailEngine;
+
 using Goldfinch.Core;
 using Goldfinch.Core.ContentTypes;
 using Goldfinch.Core.Search;
@@ -8,20 +9,25 @@ using Goldfinch.Web.Infrastructure.Ai;
 using Goldfinch.Web.Infrastructure.StaticFiles;
 using Goldfinch.Web.Infrastructure.Storage;
 using Goldfinch.Web.Middleware;
+
 using Kentico.Content.Web.Mvc.Routing;
 using Kentico.Membership;
 using Kentico.PageBuilder.Web.Mvc;
 using Kentico.Web.Mvc;
 using Kentico.Xperience.Admin.Base;
 using Kentico.Xperience.ManagementApi;
+
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+
 using Sidio.Sitemap.AspNetCore;
 using Sidio.Sitemap.Core.Services;
+
 using StackExchange.Profiling;
+
 using XperienceCommunity.CSP;
 
 var builder = WebApplication.CreateBuilder(args);

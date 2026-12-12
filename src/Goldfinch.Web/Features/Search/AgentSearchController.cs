@@ -2,8 +2,10 @@ using System;
 using System.IO;
 using System.Text.Json;
 using System.Threading.Tasks;
+
 using Goldfinch.Core.AgentSearch;
 using Goldfinch.Core.Site;
+
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
@@ -23,6 +25,7 @@ public class AgentSearchController : ControllerBase
     private const int DefaultLimit = 10;
     private const int MaxLimit = 20;
     private const int MaxQueryLength = 500;
+    private const int MaxBodyBytes = 8 * 1024;
 
     private readonly IAgentSearchService _agentSearchService;
     private readonly ILogger<AgentSearchController> _logger;
@@ -34,7 +37,7 @@ public class AgentSearchController : ControllerBase
     }
 
     [AcceptVerbs("GET", "HEAD", "QUERY")]
-    [RequestSizeLimit(8 * 1024)]
+    [RequestSizeLimit(MaxBodyBytes)]
     public async Task<IActionResult> Search([FromQuery] string? q, [FromQuery] string? limit = null)
     {
         // Parsed by hand: a bound int would turn "limit=abc" into a JSON validation error.
@@ -42,7 +45,20 @@ public class AgentSearchController : ControllerBase
 
         Response.Headers["Accept-Query"] = AgentSearchConstants.ACCEPT_QUERY;
 
-        var query = HttpMethods.Equals(Request.Method, "QUERY") ? await ReadQueryBody() : q;
+        string? query;
+        try
+        {
+            query = HttpMethods.Equals(Request.Method, "QUERY") ? await ReadQueryBody() : q;
+        }
+        catch (BadHttpRequestException ex)
+        {
+            // Thrown while reading the body, for example when it's over the size limit. Answer here:
+            // in production the exception handler would turn it into the HTML 500 page.
+            return ex.StatusCode == StatusCodes.Status413PayloadTooLarge
+                ? Markdown(ex.StatusCode, $"# Request too large\n\nKeep the request body under {MaxBodyBytes / 1024} KB.\n")
+                : Markdown(ex.StatusCode, "# Bad request\n\nThe request body couldn't be read.\n");
+        }
+
         query = query?.Trim();
 
         if (string.IsNullOrEmpty(query))

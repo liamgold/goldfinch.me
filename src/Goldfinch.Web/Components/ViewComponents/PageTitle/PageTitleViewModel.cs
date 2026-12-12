@@ -1,7 +1,6 @@
-﻿namespace Goldfinch.Web.Components.ViewComponents.PageTitle
+﻿namespace Goldfinch.Web.Components.ViewComponents.PageTitle;
+
+public class PageTitleViewModel
 {
-    public class PageTitleViewModel
-    {
-        public required string Title { get; set; }
-    }
+    public required string Title { get; set; }
 }

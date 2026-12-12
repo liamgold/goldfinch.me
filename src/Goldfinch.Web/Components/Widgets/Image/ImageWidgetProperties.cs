@@ -1,8 +1,11 @@
-﻿using CMS.ContentEngine;
+﻿using System.Collections.Generic;
+
+using CMS.ContentEngine;
+
 using Goldfinch.Core.ContentTypes;
+
 using Kentico.PageBuilder.Web.Mvc;
 using Kentico.Xperience.Admin.Base.FormAnnotations;
-using System.Collections.Generic;
 
 namespace Goldfinch.Web.Components.Widgets.Image;
 

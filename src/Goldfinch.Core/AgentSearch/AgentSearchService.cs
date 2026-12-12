@@ -1,5 +1,6 @@
 using System;
 using System.Text;
+
 using Goldfinch.Core.Search;
 
 namespace Goldfinch.Core.AgentSearch;

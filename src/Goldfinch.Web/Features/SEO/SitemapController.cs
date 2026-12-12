@@ -1,8 +1,11 @@
-﻿using Goldfinch.Core.Sitemap;
+﻿using System.Threading.Tasks;
+
+using Goldfinch.Core.Sitemap;
+
 using Microsoft.AspNetCore.Mvc;
+
 using Sidio.Sitemap.AspNetCore;
 using Sidio.Sitemap.Core;
-using System.Threading.Tasks;
 
 namespace Goldfinch.Web.Features.SEO;
 

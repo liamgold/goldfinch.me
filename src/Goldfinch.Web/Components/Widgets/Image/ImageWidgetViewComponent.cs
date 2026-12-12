@@ -1,14 +1,17 @@
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+
 using Goldfinch.Core.ContentTypes;
 using Goldfinch.Web.Components.Shared;
 using Goldfinch.Web.Components.Widgets.Base;
 using Goldfinch.Web.Components.Widgets.Image;
 using Goldfinch.Web.Extensions;
+
 using Kentico.Content.Web.Mvc;
 using Kentico.PageBuilder.Web.Mvc;
+
 using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 [assembly: RegisterWidget(
     identifier: ImageWidgetViewComponent.IDENTIFIER,

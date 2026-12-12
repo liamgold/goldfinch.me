@@ -1,5 +1,6 @@
 using Goldfinch.Core.ContentTypes;
 using Goldfinch.Web.Features.ErrorPage;
+
 using Kentico.PageBuilder.Web.Mvc.PageTemplates;
 
 [assembly: RegisterPageTemplate(
