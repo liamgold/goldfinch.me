@@ -1,0 +1,185 @@
+using System.Linq;
+using System.Text;
+using System.Text.RegularExpressions;
+
+using Deque.AxeCore.Commons;
+using Deque.AxeCore.Playwright;
+
+using Microsoft.Playwright;
+
+namespace Goldfinch.Tests.E2E.Pages;
+
+/// <summary>
+/// Automated WCAG 2.2 AA checks with axe-core, on every page template and in interactive states.
+/// See docs/design-handoff/accessibility.md for the target.
+/// </summary>
+/// <remarks>
+/// Only critical and serious violations fail a test. Moderate and minor ones are written to the
+/// test output, so they stay visible without failing the post-deploy run.
+/// Modals and dropdowns are scanned on their own. The page behind them is covered by its route
+/// test, and scanning it under a modal backdrop reports false contrast failures.
+/// </remarks>
+[Trait("Category", "Smoke")]
+public class AccessibilityTests : PlaywrightTestBase
+{
+    private static readonly AxeRunOptions Wcag22AA = new()
+    {
+        RunOnly = new RunOnlyOptions
+        {
+            Type = "tag",
+            Values = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"],
+        },
+    };
+
+    private static readonly string[] FailingImpacts = ["critical", "serious"];
+
+    // One URL per page template, plus the blog listing states that render different markup.
+    // Blog posts are covered by BlogPost_HasNoSeriousViolations.
+    [Theory]
+    [InlineData("/")]                           // Home page
+    [InlineData("/about")]                      // Inner page
+    [InlineData("/speaking")]                   // Public speaking page
+    [InlineData("/this-page-does-not-exist")]   // Error page (404)
+    [InlineData("/blog")]                       // Blog listing
+    [InlineData("/blog?tag=kentico")]           //   …filtered by tag
+    [InlineData("/blog?page=2")]                //   …second page
+    [InlineData("/blog?q=xperience")]           //   …server-side search
+    [InlineData("/blog?q=zzqxnoresults")]       //   …empty state
+    [InlineData("/blog?tag=no-such-tag")]       //   …unknown tag banner
+    public async Task Page_HasNoSeriousViolations(string path)
+    {
+        await GotoAsync($"{BaseUrl}{path}");
+
+        await AssertNoSeriousViolationsAsync(() => Page!.RunAxe(Wcag22AA));
+    }
+
+    private const string LatestPost = "latest";
+
+    // Pinned posts cover every widget between them. Update a slug if its post is renamed.
+    [Theory]
+    [InlineData("/blog/creating-a-custom-module-in-xperience-by-kentico")]  // Code block, video, image
+    [InlineData("/blog/guest-appearance-on-ask-the-experts")]               // YouTube video
+    [InlineData(LatestPost)]                                                // Newest post, for new content
+    public async Task BlogPost_HasNoSeriousViolations(string path)
+    {
+        if (path == LatestPost)
+        {
+            await GotoAsync($"{BaseUrl}/blog");
+            var latest = await Page!.Locator("a.post-card").First.GetAttributeAsync("href");
+            Assert.NotNull(latest);
+            path = latest;
+        }
+
+        var response = await GotoAsync($"{BaseUrl}{path}");
+        Assert.True(response?.Ok, $"{path} returned {response?.Status}. Has the post been renamed?");
+
+        await AssertNoSeriousViolationsAsync(() => Page!.RunAxe(Wcag22AA));
+    }
+
+    [Fact]
+    public async Task CommandPalette_Open_HasNoSeriousViolations()
+    {
+        await GotoAsync($"{BaseUrl}/");
+        await Page!.Keyboard.PressAsync("Control+K");
+
+        var dialog = Page!.GetByRole(AriaRole.Dialog, new() { Name = "Command palette" });
+        await Expect(dialog.GetByRole(AriaRole.Option).First).ToBeVisibleAsync();
+
+        await AssertNoSeriousViolationsAsync(() => dialog.RunAxe(Wcag22AA));
+    }
+
+    [Fact]
+    public async Task CommandPalette_WithResults_HasNoSeriousViolations()
+    {
+        await GotoAsync($"{BaseUrl}/");
+        await Page!.Keyboard.PressAsync("Control+K");
+
+        var dialog = Page!.GetByRole(AriaRole.Dialog, new() { Name = "Command palette" });
+        await dialog.Locator(".palette-input").FillAsync("kentico");
+        await Expect(dialog.Locator("a.palette-item[href^='/blog/']").First).ToBeVisibleAsync();
+
+        await AssertNoSeriousViolationsAsync(() => dialog.RunAxe(Wcag22AA));
+    }
+
+    [Fact]
+    public async Task MobileDrawer_Open_HasNoSeriousViolations()
+    {
+        await Page!.SetViewportSizeAsync(390, 844);
+        await GotoAsync($"{BaseUrl}/");
+        await Page!.Locator("button.menu-mobile").ClickAsync();
+
+        var drawer = Page!.Locator("#mobile-drawer");
+        await Expect(drawer).ToHaveClassAsync(new Regex("is-open"));
+
+        await AssertNoSeriousViolationsAsync(() => drawer.RunAxe(Wcag22AA));
+    }
+
+    [Fact]
+    public async Task AskModal_Open_HasNoSeriousViolations()
+    {
+        // Opens the modal without sending a question, so the run makes no AI calls.
+        await GotoAsync($"{BaseUrl}/");
+        await Page!.Locator("button.ask-trigger").ClickAsync();
+
+        var dialog = Page!.GetByRole(AriaRole.Dialog, new() { Name = "Ask about the site" });
+        await Expect(dialog).ToBeVisibleAsync();
+
+        await AssertNoSeriousViolationsAsync(() => dialog.RunAxe(Wcag22AA));
+    }
+
+    [Fact]
+    public async Task LiveSearch_WithResults_HasNoSeriousViolations()
+    {
+        await GotoAsync($"{BaseUrl}/blog");
+        await Page!.Locator("[data-live-search]").FillAsync("xperience");
+        await Expect(Page!.Locator("[data-live-search-results] a.live-search-item").First).ToBeVisibleAsync();
+
+        await AssertNoSeriousViolationsAsync(() => Page!.Locator("form.blog-toolbar").RunAxe(Wcag22AA));
+    }
+
+    /// <summary>
+    /// Navigates with reduced motion, so axe never measures text partway through a fade-in.
+    /// </summary>
+    private async Task<IResponse?> GotoAsync(string url)
+    {
+        await Page!.EmulateMediaAsync(new() { ReducedMotion = ReducedMotion.Reduce });
+        return await Page.GotoAsync(url);
+    }
+
+    private async Task AssertNoSeriousViolationsAsync(Func<Task<AxeResult>> runAxe)
+    {
+        var result = await runAxe();
+        var url = Page!.Url;
+
+        var failing = result.Violations.Where(v => FailingImpacts.Contains(v.Impact)).ToArray();
+        var reported = result.Violations.Except(failing).ToArray();
+
+        if (reported.Length > 0)
+        {
+            TestContext.Current.TestOutputHelper?.WriteLine(
+                $"Non-blocking accessibility issues on {url}:{Environment.NewLine}{Describe(reported)}");
+        }
+
+        Assert.True(
+            failing.Length == 0,
+            $"Accessibility violations on {url}:{Environment.NewLine}{Describe(failing)}");
+    }
+
+    private static string Describe(IEnumerable<AxeResultItem> violations)
+    {
+        var sb = new StringBuilder();
+
+        foreach (var violation in violations)
+        {
+            sb.AppendLine($"- {violation.Id} ({violation.Impact}): {violation.Help}");
+            sb.AppendLine($"  {violation.HelpUrl}");
+
+            foreach (var node in violation.Nodes)
+            {
+                sb.AppendLine($"    at {node.Target}");
+            }
+        }
+
+        return sb.ToString();
+    }
+}
