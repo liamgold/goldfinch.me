@@ -15,6 +15,9 @@ features as cheap experiments and check whether anything uses them (see
 | [Markdown for agents](#markdown-for-agents) | Cloudflare's Markdown for Agents | Medium: normal HTTP content negotiation, but adoption by agents is unknown |
 | [Content signals](#content-signals) | Cloudflare's Content Signals Policy | Low: a declaration of preferences, not enforced |
 | [Search for Agents](#search-for-agents) | Cloudflare's Search for Agents | Low: the newest convention, adoption unknown |
+| [Link headers and API catalog](#link-headers-and-api-catalog) | RFC 8288 and RFC 9727 | Medium: published IETF standards, but adoption by agents is unknown |
+
+Some checks are failing on purpose: see [Not done, on purpose](#not-done-on-purpose).
 
 The "Ask" assistant isn't part of this. It's for human visitors: see [ask-feature.md](ask-feature.md).
 
@@ -115,6 +118,78 @@ A search API that agents can call instead of crawling the site.
 - `Goldfinch.Core/AgentSearch/AgentSearchConstants.cs`: the path, endpoint template and meta tag
   values.
 
+## Link headers and API catalog
+
+Every public HTML page sends two `Link` response headers ([RFC 8288](https://www.rfc-editor.org/rfc/rfc8288)),
+so an agent can find the site's machine-readable resources from any page's headers:
+
+```text
+Link: </.well-known/api-catalog>; rel="api-catalog"
+Link: </blog/foo.md>; rel="alternate"; type="text/markdown"
+```
+
+- **`api-catalog`** points to the API catalog. This is the header the isitagentready "Link headers"
+  check looks for on the home page.
+- **`alternate`** points to the page's [markdown version](#markdown-for-agents), so agents don't
+  have to know the `.md` convention. The home page links to `/index.md`, and the query string is
+  kept: `/blog?page=2` links to `/blog.md?page=2`.
+
+Only successful HTML responses get them. Markdown responses keep just their `rel="canonical"` link,
+and error pages, JSON and feeds get none. The same paths as markdown for agents are skipped.
+
+**The API catalog**
+
+`/.well-known/api-catalog` follows [RFC 9727](https://www.rfc-editor.org/rfc/rfc9727). It returns
+an `application/linkset+json` document with the RFC 9727 profile, listing the site's one public API,
+Search for Agents, and linking to its documentation:
+
+```json
+{
+  "linkset": [
+    {
+      "anchor": "https://www.goldfinch.me/.well-known/api-catalog",
+      "item": [{ "href": "https://www.goldfinch.me/.well-known/search" }]
+    },
+    {
+      "anchor": "https://www.goldfinch.me/.well-known/search",
+      "service-doc": [{ "href": "https://developers.cloudflare.com/ai-search/how-to/search-for-agents/", "type": "text/html" }]
+    }
+  ]
+}
+```
+
+As RFC 9727 requires, `GET` and `HEAD` both send `Link: </.well-known/api-catalog>; rel="api-catalog"`.
+Responses are cached for an hour. When the site gets another public API, add it to the catalog.
+
+**Where the code lives**
+
+- `Goldfinch.Web/Middleware/AgentDiscoveryLinkMiddleware.cs`: adds the `Link` headers. It's
+  registered in `Program.cs` with `UseAgentDiscoveryLinks()`.
+- `Goldfinch.Web/Features/AgentDiscovery/ApiCatalogController.cs`: the API catalog.
+- `Goldfinch.Core/AgentDiscovery/AgentDiscoveryConstants.cs`: the catalog path, `Link` value and
+  media type.
+
+## Not done, on purpose
+
+These isitagentready checks fail deliberately. Revisit them if the reason changes.
+
+**DNS for AI Discovery (DNS-AID)**
+
+DNS-AID publishes `SVCB` records under `_agents.<domain>`, for example `_a2a._agents.goldfinch.me`,
+so agents can discover *agent endpoints*, such as an A2A agent or an MCP server, through DNS.
+
+- **Why it's skipped:** the site has no agent endpoint to advertise. Its only API is a search
+  endpoint, which the [API catalog](#link-headers-and-api-catalog) already lists. A record that
+  points at the website just to pass the check would advertise something that isn't there.
+- **It's very early:** the spec, `draft-mozleywilliams-dnsop-dnsaid`, is an individual
+  Internet-Draft that no IETF working group has adopted, and its custom parameters don't have
+  registered names yet.
+- **It would live outside the repo:** the records go in the Cloudflare DNS dashboard, with no
+  history, review or tests.
+- **What would change this:** a real agent endpoint, for example an MCP server for blog search. The
+  zone already has DNSSEC, which DNS-AID requires, so the records would be the only work. List the
+  endpoint in the API catalog too.
+
 ## Tests
 
 The smoke tests run after each deploy (`[Trait("Category", "Smoke")]`).
@@ -127,8 +202,15 @@ The smoke tests run after each deploy (`[Trait("Category", "Smoke")]`).
 - `tests/Goldfinch.Tests.E2E/Pages/SearchForAgentsTests.cs`
   - `Search_ReturnsMarkdownResults`
   - `Search_WithoutQuery_ReturnsMarkdownError`
+  - `Search_OversizedQueryBody_ReturnsMarkdown413`
   - `HtmlPages_AdvertiseSearchEndpoint`
   - `MarkdownPages_AdvertiseSearchEndpointInFrontMatter`
+- `tests/Goldfinch.Tests.E2E/Pages/AgentDiscoveryTests.cs`
+  - `HomePage_LinksToApiCatalogAndMarkdown`
+  - `HtmlPage_LinksToItsMarkdownVersion`
+  - `MarkdownPage_HasNoDiscoveryLinks`
+  - `ApiCatalog_ReturnsLinksetListingSearch`
+  - `ApiCatalog_HeadSendsApiCatalogLink`
 
 ## Checking use
 
@@ -137,21 +219,27 @@ logs for:
 
 - requests that send `Accept: text/markdown`, or that ask for `.md` URLs
 - requests to `/.well-known/search`
+- requests to `/.well-known/api-catalog`
 
 Leave out the E2E test runs, which come from GitHub Actions after each deploy. Check after a few
 weeks. A feature that nothing calls is a candidate for removal.
 
 ## Removing a feature
 
-Each feature can be removed on its own.
+Each feature can be removed on its own, apart from the dependencies noted below.
 
+- **Link headers and API catalog:** remove `UseAgentDiscoveryLinks()` from `Program.cs`, then delete
+  `AgentDiscoveryLinkMiddleware.cs`, `Features/AgentDiscovery/`, `Goldfinch.Core/AgentDiscovery/`
+  and `AgentDiscoveryTests.cs`.
 - **Search for Agents:** delete `Goldfinch.Core/AgentSearch/` and `AgentSearchController.cs`.
   Remove the `IAgentSearchService` registration from `Goldfinch.Core/ServiceConfiguration.cs`, and
   the four `agent:` meta tags from `_Layout.cshtml`. Delete `SearchForAgentsTests.cs`. The `agent:`
-  front matter then disappears on its own.
+  front matter then disappears on its own. The API catalog lists the search endpoint, so remove the
+  catalog too, or update it.
 - **Content signals:** remove the `Content-Signal` line from `robots.txt` and the
   `RobotsTxt_DeclaresContentSignals` test.
 - **Markdown for agents:** remove `UseMarkdownUrlSuffix()` and `UseMarkdownNegotiation()` from
   `Program.cs`. Then delete the middleware, `Goldfinch.Core/AgentMarkdown/`, its registration and
   `MarkdownForAgentsTests.cs`. The `data-markdown-exclude` attributes are harmless if left in.
-  Search for Agents links to `.md` URLs, so remove it first or at the same time.
+  Search for Agents and the `alternate` Link header both point to `.md` URLs, so remove or update
+  them first.

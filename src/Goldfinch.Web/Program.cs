@@ -207,6 +207,9 @@ app.UseAskRateLimit();
 // Markdown for Agents: return pages as markdown to requests that send Accept: text/markdown.
 app.UseMarkdownNegotiation();
 
+// Agent discovery: Link headers to the API catalog and each page's markdown version.
+app.UseAgentDiscoveryLinks();
+
 app.Kentico().MapRoutes();
 
 app.MapControllerRoute(
