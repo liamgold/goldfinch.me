@@ -1444,7 +1444,6 @@ a.pager-btn:hover {
 }
 .pager-btn .muted {
   color: var(--fg-dim);
-  margin-right: 6px;
 }
 .pager-status {
   display: flex;
@@ -1714,11 +1713,18 @@ a.pager-btn:hover {
   line-height: 1.65;
   color: var(--fg-muted);
 }
-/* Scrolls independently of `pre` so the copy button (positioned against
-   `pre`) stays pinned to the corner instead of panning with the code. */
+/* The only scroll container in a code block. It scrolls independently of
+   `pre` so the copy button (positioned against `pre`) stays pinned to the
+   corner instead of panning with the code. It's focusable (tabindex="0") so
+   keyboard users can scroll long lines with the arrow keys. */
 .codeblock-scroll {
   display: block;
   overflow-x: auto;
+}
+/* The highlight.js theme makes `code` scroll too; keep scrolling on the
+   focusable wrapper instead. */
+.prose pre code.hljs {
+  overflow-x: visible;
 }
 .prose pre code {
   font-size: inherit;

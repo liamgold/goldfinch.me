@@ -43,6 +43,9 @@ public class CodeBlockWidgetViewComponent : ViewComponent
         {
             CodeClassName = properties.Language,
             CodeText = properties.Code,
+            RegionLabel = DropdownEnumOptionProvider<CodeLanguage>.GetLabel(properties.Language) is { } language
+                ? $"{language} code"
+                : "Code",
         };
 
         return View(ViewName, viewModel);

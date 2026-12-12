@@ -18,22 +18,37 @@ public class DropdownEnumOptionProvider<T> : IDropDownOptionsProvider where T : 
 {
     public Task<IEnumerable<DropDownOptionItem>> GetOptionItems()
     {
-        var items = Enum.GetValues<T>().Select(enumValue =>
+        var items = Enum.GetValues<T>().Select(enumValue => new DropDownOptionItem
         {
-            var memberInfo = typeof(T).GetMember(enumValue.ToString()).First();
-            var description = memberInfo
-                .GetCustomAttribute<DescriptionAttribute>()
-                ?.Description;
-
-            return new DropDownOptionItem
-            {
-                Value = ToKebabCase(enumValue.ToString()),
-                Text = description ?? SplitPascalCase(enumValue.ToString()),
-            };
+            Value = ToKebabCase(enumValue.ToString()),
+            Text = GetLabel(enumValue),
         });
 
         return Task.FromResult(items.AsEnumerable());
     }
+
+    /// <summary>
+    /// Returns the display label for a stored dropdown value (e.g. "csharp" → "C#"),
+    /// or null if no enum member matches.
+    /// </summary>
+    public static string? GetLabel(string? storedValue)
+    {
+        foreach (var enumValue in Enum.GetValues<T>())
+        {
+            if (string.Equals(ToKebabCase(enumValue.ToString()), storedValue, StringComparison.OrdinalIgnoreCase))
+            {
+                return GetLabel(enumValue);
+            }
+        }
+
+        return null;
+    }
+
+    private static string GetLabel(T enumValue) =>
+        typeof(T).GetMember(enumValue.ToString()).First()
+            .GetCustomAttribute<DescriptionAttribute>()
+            ?.Description
+        ?? SplitPascalCase(enumValue.ToString());
 
     /// <summary>Converts "ArrowLeft" to "arrow-left".</summary>
     private static string ToKebabCase(string value) =>

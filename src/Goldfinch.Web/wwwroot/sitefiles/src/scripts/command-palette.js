@@ -47,7 +47,7 @@
               placeholder="Type a post or page…"
               aria-label="Search posts and navigation"
               aria-controls="palette-listbox">
-            <button class="palette-esc" type="button" aria-label="Close (Esc)">ESC</button>
+            <button class="palette-esc" type="button" aria-label="Close, Esc">ESC</button>
           </div>
           <div class="palette-list" role="listbox" id="palette-listbox"></div>
           <div class="palette-footer mono">

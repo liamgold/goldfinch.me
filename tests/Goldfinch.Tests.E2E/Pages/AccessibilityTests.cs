@@ -33,6 +33,12 @@ public class AccessibilityTests : PlaywrightTestBase
 
     private static readonly string[] FailingImpacts = ["critical", "serious"];
 
+    // MiniProfiler's overlay only appears in local development. It isn't part of the site.
+    private static readonly AxeRunContext ExcludeDevTools = new()
+    {
+        Exclude = [new AxeSelector(".mp-results")],
+    };
+
     // One URL per page template, plus the blog listing states that render different markup.
     // Blog posts are covered by BlogPost_HasNoSeriousViolations.
     [Theory]
@@ -50,7 +56,7 @@ public class AccessibilityTests : PlaywrightTestBase
     {
         await GotoAsync($"{BaseUrl}{path}");
 
-        await AssertNoSeriousViolationsAsync(() => Page!.RunAxe(Wcag22AA));
+        await AssertNoSeriousViolationsAsync(() => Page!.RunAxe(ExcludeDevTools, Wcag22AA));
     }
 
     private const string LatestPost = "latest";
@@ -73,7 +79,7 @@ public class AccessibilityTests : PlaywrightTestBase
         var response = await GotoAsync($"{BaseUrl}{path}");
         Assert.True(response?.Ok, $"{path} returned {response?.Status}. Has the post been renamed?");
 
-        await AssertNoSeriousViolationsAsync(() => Page!.RunAxe(Wcag22AA));
+        await AssertNoSeriousViolationsAsync(() => Page!.RunAxe(ExcludeDevTools, Wcag22AA));
     }
 
     [Fact]
