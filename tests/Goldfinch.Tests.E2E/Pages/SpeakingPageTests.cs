@@ -33,9 +33,12 @@ public class SpeakingPageTests : PlaywrightTestBase
         // Arrange & Act
         await Page!.GotoAsync($"{BaseUrl}/public-speaking");
 
-        // Assert
-        var articles = Page.Locator("article");
-        var count = await articles.CountAsync();
-        Assert.True(count > 0, "Expected at least one speaking engagement to be displayed");
+        // The first stat is "talks given". A database without talks (such as a fresh local copy)
+        // can't show any, so skip rather than fail.
+        var talksGiven = int.Parse(await Page.Locator(".speaking-stats__value").First.InnerTextAsync());
+        Assert.SkipWhen(talksGiven == 0, "No speaking engagements in this environment's data.");
+
+        // Assert: one card per talk. Talks with a recording render as links, the rest as articles.
+        await Expect(Page.Locator(".talk-card")).ToHaveCountAsync(talksGiven);
     }
 }

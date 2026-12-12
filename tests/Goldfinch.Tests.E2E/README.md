@@ -54,26 +54,35 @@ dotnet test tests/Goldfinch.Tests.E2E/Goldfinch.Tests.E2E.csproj
 
 ```
 tests/Goldfinch.Tests.E2E/
-├── Pages/                      # Page-specific tests
-│   ├── HomePageTests.cs
-│   ├── BlogListPageTests.cs
+├── Pages/
+│   ├── HomePageTests.cs            # Pages render
+│   ├── BlogListPageTests.cs        #   …plus tag filtering and pagination
 │   ├── BlogDetailPageTests.cs
 │   ├── SpeakingPageTests.cs
-│   └── AboutPageTests.cs
-├── PlaywrightTestBase.cs       # Base class for all tests
+│   ├── AboutPageTests.cs
+│   ├── CommandPaletteTests.cs      # ⌘K / Ctrl+K palette (browser interaction)
+│   ├── LiveSearchTests.cs          # Blog toolbar live search (browser interaction)
+│   ├── MobileDrawerTests.cs        # Mobile nav drawer at a phone viewport
+│   ├── SearchApiTests.cs           # /api/search contract
+│   ├── RoutingTests.cs             # Legacy /blog/{n} redirects, custom 404 page
+│   ├── FeedTests.cs                # RSS and sitemap
+│   ├── MarkdownForAgentsTests.cs   # Agent features: see docs/agent-readiness.md
+│   ├── SearchForAgentsTests.cs
+│   ├── AgentDiscoveryTests.cs
+│   └── AppServiceProbeTests.cs     # /health and the App Service warm-up probe
+├── PlaywrightTestBase.cs           # Base class for all tests
 └── README.md
 ```
 
+Tests that need content use posts and tags that exist in every environment, such as the
+`kentico` tag. `SpeakingPage_DisplaysSpeakingEngagements` skips itself when the database has no
+talks, which is the case for a fresh local copy.
+
 ## CI/CD Integration
 
-Tests are automatically run in the GitHub Actions workflow before deployment to production. See `.github/workflows/e2e-tests.yml` for the full workflow configuration.
-
-The workflow:
-1. Builds the application
-2. Starts the application in the background
-3. Runs smoke tests against `localhost:52623`
-4. Stops the application
-5. Deploys to production (only if tests pass)
+The smoke tests run against production after every deploy. `.github/workflows/e2e-tests.yml`
+starts when "Build & Deploy (Publish Profile)" succeeds, and runs `--filter "Category=Smoke"`
+with `BASE_URL=https://www.goldfinch.me`.
 
 ## Writing New Tests
 
