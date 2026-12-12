@@ -6,8 +6,7 @@
     {
         // The VM builds absolute URLs for the SEO prev/next hints; pagination links should stay relative.
         if (string.IsNullOrEmpty(absoluteOrRelative)) return absoluteOrRelative;
-        const string siteRoot = "https://www.goldfinch.me";
-        return absoluteOrRelative.StartsWith(siteRoot) ? absoluteOrRelative[siteRoot.Length..] : absoluteOrRelative;
+        return absoluteOrRelative.StartsWith(SiteConstants.SITE_URL) ? absoluteOrRelative[SiteConstants.SITE_URL.Length..] : absoluteOrRelative;
     }
 
     // Chip URLs switch (or clear) the tag while preserving the active search

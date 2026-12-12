@@ -1,3 +1,4 @@
+using Goldfinch.Core.Site;
 using CMS.Websites;
 using Goldfinch.Core.Extensions;
 using Goldfinch.Core.BlogPosts;
@@ -63,7 +64,7 @@ public class RSSFeedController : Controller
         var feed = new SyndicationFeed(
             "Latest Blog Posts - Liam Goldfinch",
             "I will be sharing knowledge, learnings, and experiences of working with Kentico and the .NET world. I hope that you will find my blog posts valuable, and that they will be useful in assisting with working on your own projects.",
-            new Uri("https://www.goldfinch.me/rss"),
+            new Uri($"{SiteConstants.SITE_URL}/rss"),
             "RSSUrl",
             DateTime.Now)
         {
@@ -78,7 +79,7 @@ public class RSSFeedController : Controller
             var pageGuid = blogPost.SystemFields.WebPageItemGUID.ToString("N");
             var blogPostUrl = (await _pageUrlRetriever.Retrieve(blogPost)).RelativePath;
 
-            var pageUrl = $"https://www.goldfinch.me{blogPostUrl.ToAbsolutePath()}";
+            var pageUrl = $"{SiteConstants.SITE_URL}{blogPostUrl.ToAbsolutePath()}";
 
             var item = new SyndicationItem(blogPost.BaseContentTitle, blogPost.BaseContentShortDescription, new Uri(pageUrl), pageGuid, blogPost.BlogPostDate)
             {

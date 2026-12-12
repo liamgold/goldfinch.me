@@ -1,4 +1,5 @@
 ﻿using CMS.Websites;
+using Goldfinch.Core.Site;
 using Goldfinch.Core.BlogPosts;
 using Goldfinch.Core.ContentTypes;
 using Goldfinch.Core.SEO.Constants;
@@ -77,7 +78,7 @@ public class BlogDetailController : Controller
         var author = new Person
         {
             Name = "Liam Goldfinch",
-            Url = new Uri("https://www.goldfinch.me/"),
+            Url = new Uri($"{SiteConstants.SITE_URL}/"),
             SameAs = SocialProfiles.All.Select(url => new Uri(url)).ToList(),
             HasOccupation = new Occupation
             {
@@ -93,7 +94,7 @@ public class BlogDetailController : Controller
             }
         };
 
-        var blogPostUrl = new Uri($"https://www.goldfinch.me{Url.Content(viewModel.Url)}");
+        var blogPostUrl = new Uri($"{SiteConstants.SITE_URL}{Url.Content(viewModel.Url)}");
 
         var blogPost = new BlogPosting
         {
@@ -116,7 +117,7 @@ public class BlogDetailController : Controller
             Name = viewModel.Title,
             IsPartOf = new Blog
             {
-                Id = new Uri("https://www.goldfinch.me/blog"),
+                Id = new Uri($"{SiteConstants.SITE_URL}/blog"),
             },
             MainEntity = blogPost
         };

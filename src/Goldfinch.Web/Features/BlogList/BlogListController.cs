@@ -1,3 +1,4 @@
+using Goldfinch.Core.Site;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -126,11 +127,11 @@ public class BlogListController : Controller
 
         if (!string.IsNullOrWhiteSpace(viewModel.PreviousUrl))
         {
-            ViewData[SEOConstants.PREVIOUS_URL_KEY] = $"https://www.goldfinch.me{viewModel.PreviousUrl.ToAbsolutePath()}";
+            ViewData[SEOConstants.PREVIOUS_URL_KEY] = $"{SiteConstants.SITE_URL}{viewModel.PreviousUrl.ToAbsolutePath()}";
         }
         if (!string.IsNullOrWhiteSpace(viewModel.NextUrl))
         {
-            ViewData[SEOConstants.NEXT_URL_KEY] = $"https://www.goldfinch.me{viewModel.NextUrl.ToAbsolutePath()}";
+            ViewData[SEOConstants.NEXT_URL_KEY] = $"{SiteConstants.SITE_URL}{viewModel.NextUrl.ToAbsolutePath()}";
         }
 
         foreach (var blogPost in pageItems)
@@ -187,7 +188,7 @@ public class BlogListController : Controller
         var blogPosts = viewModel.BlogPosts.Select(post => new BlogPosting
         {
             Headline = post.Title,
-            Url = new Uri($"https://www.goldfinch.me{post.Url.ToAbsolutePath()}"),
+            Url = new Uri($"{SiteConstants.SITE_URL}{post.Url.ToAbsolutePath()}"),
             DatePublished = post.BlogPostDate,
             Description = post.Summary,
         }).ToList();
@@ -196,7 +197,7 @@ public class BlogListController : Controller
 
         var mainEntity = new ItemList { ItemListElement = itemListElements };
 
-        var currentUrl = new Uri($"https://www.goldfinch.me{viewModel.Url.ToAbsolutePath()}");
+        var currentUrl = new Uri($"{SiteConstants.SITE_URL}{viewModel.Url.ToAbsolutePath()}");
         if (viewModel.PageIndex > 1)
         {
             currentUrl = new Uri($"{currentUrl.GetLeftPart(UriPartial.Path)}?page={viewModel.PageIndex}");
@@ -207,18 +208,18 @@ public class BlogListController : Controller
             Id = currentUrl,
             Url = currentUrl,
             Name = $"Liam Goldfinch's Blog - Page {viewModel.PageIndex}",
-            IsPartOf = new Blog { Id = new Uri("https://www.goldfinch.me/blog") },
+            IsPartOf = new Blog { Id = new Uri($"{SiteConstants.SITE_URL}/blog") },
             MainEntity = mainEntity,
         };
 
         var hasPart = new List<ICreativeWork>();
         if (!string.IsNullOrWhiteSpace(viewModel.PreviousUrl))
         {
-            hasPart.Add(new WebPage { Url = new Uri($"https://www.goldfinch.me{viewModel.PreviousUrl.ToAbsolutePath()}"), Name = "Previous page" });
+            hasPart.Add(new WebPage { Url = new Uri($"{SiteConstants.SITE_URL}{viewModel.PreviousUrl.ToAbsolutePath()}"), Name = "Previous page" });
         }
         if (!string.IsNullOrWhiteSpace(viewModel.NextUrl))
         {
-            hasPart.Add(new WebPage { Url = new Uri($"https://www.goldfinch.me{viewModel.NextUrl.ToAbsolutePath()}"), Name = "Next page" });
+            hasPart.Add(new WebPage { Url = new Uri($"{SiteConstants.SITE_URL}{viewModel.NextUrl.ToAbsolutePath()}"), Name = "Next page" });
         }
         if (hasPart.Count > 0)
         {

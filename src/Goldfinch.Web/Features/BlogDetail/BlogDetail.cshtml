@@ -95,7 +95,7 @@
                 </dl>
             </div>
             @{
-                var pageUrl = $"https://www.goldfinch.me{Model.Url.ToAbsolutePath()}";
+                var pageUrl = $"{SiteConstants.SITE_URL}{Model.Url.ToAbsolutePath()}";
                 var shareTitle = Uri.EscapeDataString(Model.Title);
                 var shareUrl = Uri.EscapeDataString(pageUrl);
             }
