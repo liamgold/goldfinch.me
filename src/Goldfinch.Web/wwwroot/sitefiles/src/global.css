@@ -294,7 +294,9 @@ code.inline,
 /* ============================================================
  * Icon button — used for mobile nav / search triggers
  * ============================================================ */
-.icon-btn {
+/* Not "icon-btn": Page Builder edit mode injects Kentico's [class^="icon-"] icon-font rules,
+   which add an empty glyph box to any class that starts with "icon-". */
+.btn-icon {
   width: 44px;
   height: 44px;
   display: inline-flex;
@@ -307,7 +309,7 @@ code.inline,
   cursor: pointer;
   transition: all var(--dur-fast);
 }
-.icon-btn:hover {
+.btn-icon:hover {
   color: var(--fg);
   border-color: var(--border-hot);
 }
