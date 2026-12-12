@@ -37,6 +37,22 @@ public class SearchForAgentsTests : PlaywrightTestBase
     }
 
     [Fact]
+    public async Task Search_OversizedQueryBody_ReturnsMarkdown413()
+    {
+        var response = await Context!.APIRequest.FetchAsync($"{BaseUrl}{SearchPath}", new APIRequestContextOptions
+        {
+            Method = "QUERY",
+            Headers = new Dictionary<string, string> { ["Content-Type"] = "text/plain" },
+            Data = new string('a', 9 * 1024),
+            MaxRedirects = 0,
+        });
+
+        Assert.Equal(413, response.Status);
+        Assert.StartsWith("text/markdown", Header(response, "content-type"));
+        Assert.DoesNotContain("<html", await response.TextAsync(), StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
     public async Task HtmlPages_AdvertiseSearchEndpoint()
     {
         await Page!.GotoAsync($"{BaseUrl}/about");
