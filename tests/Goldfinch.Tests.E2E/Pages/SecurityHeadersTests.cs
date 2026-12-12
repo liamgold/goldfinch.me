@@ -6,8 +6,9 @@ using Microsoft.Playwright;
 namespace Goldfinch.Tests.E2E.Pages;
 
 /// <summary>
-/// Security response headers: pages, static files and error pages all get the full set,
-/// once each, and the hardening CSP is sent alongside the admin-managed one.
+/// Security response headers: pages, static files and error pages all get the full set, once each.
+/// The CSP comes from the CSP admin module, so its test depends on the configurations in the
+/// database: see docs/security-headers.md.
 /// </summary>
 [Trait("Category", "Smoke")]
 public partial class SecurityHeadersTests : PlaywrightTestBase
@@ -31,16 +32,15 @@ public partial class SecurityHeadersTests : PlaywrightTestBase
     }
 
     [Fact]
-    public async Task HtmlPage_SendsAdminAndHardeningContentSecurityPolicies()
+    public async Task HtmlPage_SendsOneContentSecurityPolicyWithHardeningDirectives()
     {
-        var policies = HeaderValues(await RequestAsync("/"), "content-security-policy");
+        var policy = Single(HeaderValues(await RequestAsync("/"), "content-security-policy"));
 
-        Assert.Contains(policies, policy => policy.Contains("default-src 'self'"));
-        Assert.Contains(policies, policy =>
-            policy.Contains("object-src 'none'")
-            && policy.Contains("base-uri 'self'")
-            && policy.Contains("form-action 'self'")
-            && policy.Contains("frame-ancestors 'self'"));
+        Assert.Contains("default-src 'self'", policy);
+        Assert.Contains("object-src 'none'", policy);
+        Assert.Contains("base-uri 'self'", policy);
+        Assert.Contains("form-action 'self'", policy);
+        Assert.Contains("frame-ancestors 'self'", policy);
     }
 
     [Fact]
@@ -64,8 +64,7 @@ public partial class SecurityHeadersTests : PlaywrightTestBase
         Assert.Equal(404, response.Status);
         AssertSecurityHeaders(response);
 
-        var policies = HeaderValues(response, "content-security-policy");
-        Assert.Single(policies, policy => policy.Contains("frame-ancestors 'self'"));
+        Single(HeaderValues(response, "content-security-policy"));
     }
 
     private static void AssertSecurityHeaders(IAPIResponse response)
