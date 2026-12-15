@@ -90,9 +90,9 @@
       },
       "System.ServiceModel.Syndication": {
         "type": "Direct",
-        "requested": "[10.0.15, )",
-        "resolved": "10.0.15",
-        "contentHash": "c/oWeAKTzetzeckEvakpkfwj7IRx7LAK4/TwldczjP9iEJUafLYpkdc+0nlMKS9lFSkOn9ZV+MFXrvdvLwxWyA=="
+        "requested": "[10.0.16, )",
+        "resolved": "10.0.16",
+        "contentHash": "9P0QnqPinnXy9tFToBvntYQhQhq2k/xUVw97kfo1uBrHqsVckGX9Z+3x6YG1tTx02uciT6o1QYA3aosMM3p3cg=="
       },
       "XperienceCommunity.CSP": {
         "type": "Direct",
