@@ -1072,21 +1072,21 @@
       "goldfinch.core": {
         "type": "Project",
         "dependencies": {
-          "AngleSharp": "[1.11.1, )",
+          "AngleSharp": "[1.11.3, )",
           "Kentico.Xperience.Admin": "[32.0.0, )",
           "Kentico.Xperience.Lucene": "[16.0.0, )",
           "Kentico.Xperience.WebApp": "[32.0.0, )",
           "Lucene.Net.Highlighter": "[4.8.0-beta00018, )",
           "OpenAI": "[2.15.0, )",
-          "ReverseMarkdown": "[6.4.1, )",
+          "ReverseMarkdown": "[6.5.1, )",
           "Sidio.Sitemap.AspNetCore": "[3.1.2, )"
         }
       },
       "AngleSharp": {
         "type": "CentralTransitive",
-        "requested": "[1.11.1, )",
-        "resolved": "1.11.1",
-        "contentHash": "BskcFc5NYE33WUoUQyL3xOimeaWRlkV7pSdEfgVal20l9qoS/L1dwDBxug9nGVzWk7FF68HPtHWD6XgjrK1x3w=="
+        "requested": "[1.11.3, )",
+        "resolved": "1.11.3",
+        "contentHash": "VTXXf7DLTrve51pM1oXc6FyzDc+vR5mQdbQnbDV5KWiO/QzwbdwSrCSdm6TajLH4eSvIb9ss86i/tbBEH9aZcw=="
       },
       "Kentico.Xperience.Lucene": {
         "type": "CentralTransitive",
@@ -1119,11 +1119,11 @@
       },
       "ReverseMarkdown": {
         "type": "CentralTransitive",
-        "requested": "[6.4.1, )",
-        "resolved": "6.4.1",
-        "contentHash": "Hyx3niqiOU6syLW7E1b4Tlkw29I8QvdNDwBVCTAtWJmzywdEF042+Z8vzw6FUAmuOEiCrpvm/e2KBZLpHy6sow==",
+        "requested": "[6.5.1, )",
+        "resolved": "6.5.1",
+        "contentHash": "OKpwetp1Eg9fKsBIGxog+M2t2mmpMw1r80UNZ/Y9k6cXe/WuX4s+QBc60PDNvYUGNKgIbuFtZLd+uV/zha647g==",
         "dependencies": {
-          "AngleSharp": "1.5.2"
+          "AngleSharp": "1.11.2"
         }
       },
       "Sidio.Sitemap.AspNetCore": {
