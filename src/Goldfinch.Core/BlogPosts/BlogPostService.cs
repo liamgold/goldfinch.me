@@ -16,7 +16,6 @@ namespace Goldfinch.Core.BlogPosts;
 
 public class BlogPostService : IBlogPostService
 {
-    private const int BLOG_LIST_PAGE_SIZE = 9;
     private const int LATEST_POSTS_COUNT = 5; // Need 5 to ensure 4 after filtering current page
 
     private readonly IContentQueryExecutor _executor;
@@ -80,30 +79,6 @@ public class BlogPostService : IBlogPostService
             return await _executor.GetMappedWebPageResult<BlogPost>(queryBuilder);
         },
         new CacheSettings(CacheDuration.Hour, _websiteChannelContext.WebsiteChannelName, nameof(BlogPostService), nameof(GetLatestBlogPosts)));
-    }
-
-    public async Task<IEnumerable<BlogPost>> GetBlogPosts(int pageIndex)
-    {
-        return await _progressiveCache.LoadAsync(async (cs) =>
-        {
-            cs.CacheDependency = CacheHelper.GetCacheDependency(
-            [
-                $"webpageitem|bychannel|{_websiteChannelContext.WebsiteChannelName}|all",
-            ]);
-
-            var pageSize = BLOG_LIST_PAGE_SIZE;
-            var offSet = pageSize * (pageIndex - 1);
-
-            var queryBuilder = new ContentItemQueryBuilder()
-                .ForContentType(BlogPost.CONTENT_TYPE_NAME, queryParameters => queryParameters
-                    .ForWebsite(_websiteChannelContext.WebsiteChannelName)
-                    .Offset(offSet, pageSize)
-                    .OrderBy([new OrderByColumn(nameof(BlogPost.BlogPostDate), OrderDirection.Descending)])
-                );
-
-            return await _executor.GetMappedWebPageResult<BlogPost>(queryBuilder);
-        },
-        new CacheSettings(CacheDuration.Hour, _websiteChannelContext.WebsiteChannelName, nameof(BlogPostService), nameof(GetBlogPosts), $"PageIndex-{pageIndex}"));
     }
 
     public async Task<IEnumerable<BlogPost>> GetAllBlogPosts()
@@ -189,12 +164,5 @@ public class BlogPostService : IBlogPostService
             .OrderByDescending(p => p.BlogPostDate)
             .Take(count)
             .ToList();
-    }
-
-    public async Task<int> GetBlogPageCount()
-    {
-        var allBlogPosts = (await GetAllBlogPosts()).ToList();
-
-        return (int)Math.Ceiling((double)allBlogPosts.Count / BLOG_LIST_PAGE_SIZE);
     }
 }

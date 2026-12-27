@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace Goldfinch.Core.SEO.Constants;
 
 /// <summary>
-/// The author's social profile URLs, used for the structured data <c>sameAs</c> list.
+/// The author's social profile URLs, for links and the structured data <c>sameAs</c> list.
 /// </summary>
 public static class SocialProfiles
 {

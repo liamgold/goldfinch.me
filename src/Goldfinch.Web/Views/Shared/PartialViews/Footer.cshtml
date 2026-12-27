@@ -1,10 +1,11 @@
+@using Goldfinch.Core.SEO.Constants
 <footer class="footer">
     <div class="footer-grid">
         <div>
             <div class="footer-title mono">liam<span class="at">@@</span>goldfinch</div>
             <p class="footer-lede">
                 Long-form notes on Xperience by Kentico, .NET, and the tooling I use to ship.
-                Written by Liam Goldfinch — Principal Systems Engineer at IDHL.
+                Written by @Author.NAME — @Author.JOB_TITLE at @(Author.EMPLOYER).
             </p>
         </div>
         <div class="footer-col">
@@ -21,10 +22,10 @@
         </div>
         <div class="footer-col">
             <div class="footer-col__head">Elsewhere</div>
-            <a class="footer-link" href="https://github.com/liamgold/" target="_blank" rel="noopener"><icon name="github" size="13" /> github.com/liamgold</a>
-            <a class="footer-link" href="https://x.com/LiamGoldfinch" target="_blank" rel="noopener"><icon name="x" size="13" /> @@LiamGoldfinch</a>
-            <a class="footer-link" href="https://www.linkedin.com/in/liamgoldfinch/" target="_blank" rel="noopener"><icon name="linkedin" size="13" /> linkedin.com/in/liamgoldfinch</a>
-            <a class="footer-link" href="https://www.youtube.com/@@Liam_Goldfinch" target="_blank" rel="noopener"><icon name="youtube" size="13" /> youtube.com/@@Liam_Goldfinch</a>
+            <a class="footer-link" href="@SocialProfiles.GITHUB" target="_blank" rel="noopener"><icon name="github" size="13" /> github.com/liamgold</a>
+            <a class="footer-link" href="@SocialProfiles.X" target="_blank" rel="noopener"><icon name="x" size="13" /> @@LiamGoldfinch</a>
+            <a class="footer-link" href="@SocialProfiles.LINKEDIN" target="_blank" rel="noopener"><icon name="linkedin" size="13" /> linkedin.com/in/liamgoldfinch</a>
+            <a class="footer-link" href="@SocialProfiles.YOUTUBE" target="_blank" rel="noopener"><icon name="youtube" size="13" /> youtube.com/@@Liam_Goldfinch</a>
         </div>
     </div>
 

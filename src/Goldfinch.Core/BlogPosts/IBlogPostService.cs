@@ -25,19 +25,6 @@ public interface IBlogPostService
     Task<IEnumerable<BlogPost>> GetLatestBlogPosts();
 
     /// <summary>
-    /// Retrieves a paginated set of blog posts.
-    /// </summary>
-    /// <param name="pageIndex">The one-based page index.</param>
-    /// <returns>A collection of blog posts for the requested page.</returns>
-    Task<IEnumerable<BlogPost>> GetBlogPosts(int pageIndex);
-
-    /// <summary>
-    /// Returns the total number of pages of blog posts based on the configured page size.
-    /// </summary>
-    /// <returns>The total page count.</returns>
-    Task<int> GetBlogPageCount();
-
-    /// <summary>
     /// Retrieves every published blog post — used by the blog archive
     /// so filtering / tag lookup can happen in memory over the full set.
     /// </summary>

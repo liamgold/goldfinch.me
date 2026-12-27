@@ -1,5 +1,3 @@
-using System;
-
 namespace Goldfinch.Core.SiteStats;
 
 /// <summary>
@@ -12,10 +10,11 @@ public static class SiteStats
     public const int FirstMvpYear = 2022;
 
     /// <summary>
-    /// Number of consecutive Kentico MVP awards held, including the current year.
-    /// Assumes the run is unbroken from <see cref="FirstMvpYear"/> onwards —
-    /// if the streak ever breaks, promote to a Home content-type field.
+    /// Year of the latest Kentico MVP award. Update it once a new award is confirmed. It isn't
+    /// based on today's date, because awards can be announced months into the year.
     /// </summary>
-    public static int KenticoMvpCount() =>
-        Math.Max(0, DateTime.UtcNow.Year - FirstMvpYear + 1);
+    public const int LastMvpYear = 2026;
+
+    /// <summary>Number of Kentico MVP awards held, with none missed since the first.</summary>
+    public const int KenticoMvpCount = LastMvpYear - FirstMvpYear + 1;
 }

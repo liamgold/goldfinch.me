@@ -30,10 +30,6 @@ namespace Goldfinch.Web.Features.BlogList;
 
 public class BlogListController : Controller
 {
-    // 8 tiles the 4-column desktop grid cleanly (2 rows) and matches the home
-    // "Recent posts" count. Must stay in sync with SitemapService.blogPostPageSize.
-    private const int PostsPerPage = 8;
-
     private readonly IWebPageDataContextInitializer _webPageDataContextInitializer;
     private readonly IWebPageUrlRetriever _webPageUrlRetriever;
     private readonly IContentRetriever _contentRetriever;
@@ -110,12 +106,12 @@ public class BlogListController : Controller
         var filteredList = filtered.ToList();
 
         var totalCount = filteredList.Count;
-        var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)PostsPerPage));
+        var totalPages = Math.Max(1, (int)Math.Ceiling(totalCount / (double)BlogListConstants.PAGE_SIZE));
         var currentPage = Math.Clamp(requestedPage, 1, totalPages);
 
         var pageItems = filteredList
-            .Skip((currentPage - 1) * PostsPerPage)
-            .Take(PostsPerPage)
+            .Skip((currentPage - 1) * BlogListConstants.PAGE_SIZE)
+            .Take(BlogListConstants.PAGE_SIZE)
             .ToList();
 
         var viewModel = await BlogListViewModel.GetViewModelAsync(blogListing, _webPageUrlRetriever, currentPage, totalPages);
@@ -124,7 +120,7 @@ public class BlogListController : Controller
         viewModel.View = view == "list" ? "list" : "grid";
         viewModel.TotalCount = totalCount;
         viewModel.AllPostsCount = allPosts.Count;
-        viewModel.PageStart = totalCount == 0 ? 0 : (currentPage - 1) * PostsPerPage + 1;
+        viewModel.PageStart = totalCount == 0 ? 0 : (currentPage - 1) * BlogListConstants.PAGE_SIZE + 1;
         viewModel.PageEnd = totalCount == 0 ? 0 : viewModel.PageStart + pageItems.Count - 1;
 
         viewModel.PreviousUrl = currentPage > 1 ? BuildPageUrl(viewModel.Url, currentPage - 1, tag, q, view) : string.Empty;

@@ -52,7 +52,6 @@ public class HomePageViewComponent : ViewComponent
 
         // Pull the full set — cheap on a small blog, lets us derive totals + first-year
         // for the hero stats without a second query.
-        // TODO: once content modelling lands, use a real BlogPost.Featured flag (see docs/design-handoff/content-types.md).
         var allPosts = (await _blogPostService.GetAllBlogPosts())
             .OrderByDescending(p => p.BlogPostDate)
             .ToList();
@@ -77,7 +76,7 @@ public class HomePageViewComponent : ViewComponent
             RecentPosts = recent,
             TotalPostCount = allPosts.Count,
             FirstPostYear = allPosts.Count > 0 ? allPosts.Min(p => p.BlogPostDate).Year : null,
-            KenticoMvpCount = SiteStats.KenticoMvpCount(),
+            KenticoMvpCount = SiteStats.KenticoMvpCount,
             YearsCoding = CalculateFullYears(FirstCodingDate, System.DateTime.UtcNow),
         };
 

@@ -1,3 +1,4 @@
+@using Goldfinch.Core.SEO.Constants
 @using Goldfinch.Core.SiteStats
 @model Goldfinch.Core.ContentTypes.InnerPage
 
@@ -91,10 +92,10 @@
                 <div class="about-aside__avatar" aria-hidden="true">LG</div>
                 <div class="about-aside__contact mono">liam[<span class="at">at</span>]goldfinch.me</div>
                 <div class="about-aside__socials">
-                    <a href="https://github.com/liamgold/" target="_blank" rel="noopener" aria-label="GitHub"><icon name="github" size="14" /></a>
-                    <a href="https://x.com/LiamGoldfinch" target="_blank" rel="noopener" aria-label="X"><icon name="x" size="14" /></a>
-                    <a href="https://www.linkedin.com/in/liamgoldfinch/" target="_blank" rel="noopener" aria-label="LinkedIn"><icon name="linkedin" size="14" /></a>
-                    <a href="https://www.youtube.com/@@Liam_Goldfinch" target="_blank" rel="noopener" aria-label="YouTube"><icon name="youtube" size="14" /></a>
+                    <a href="@SocialProfiles.GITHUB" target="_blank" rel="noopener" aria-label="GitHub"><icon name="github" size="14" /></a>
+                    <a href="@SocialProfiles.X" target="_blank" rel="noopener" aria-label="X"><icon name="x" size="14" /></a>
+                    <a href="@SocialProfiles.LINKEDIN" target="_blank" rel="noopener" aria-label="LinkedIn"><icon name="linkedin" size="14" /></a>
+                    <a href="@SocialProfiles.YOUTUBE" target="_blank" rel="noopener" aria-label="YouTube"><icon name="youtube" size="14" /></a>
                     <a href="/rss.xml" aria-label="RSS feed"><icon name="rss" size="14" /></a>
                 </div>
             </div>
@@ -102,8 +103,8 @@
                 <div class="about-facts__head" data-markdown-exclude>// facts</div>
                 <div class="about-facts__row">based in · <span class="accent">Yorkshire, UK</span></div>
                 <div class="about-facts__row">pronouns · <span class="val">he / him</span></div>
-                <div class="about-facts__row">at IDHL since · <span class="val">2013</span></div>
-                <div class="about-facts__row">MVP count · <span class="val">@SiteStats.KenticoMvpCount() consecutive</span></div>
+                <div class="about-facts__row">at @Author.EMPLOYER since · <span class="val">2013</span></div>
+                <div class="about-facts__row">MVP count · <span class="val">@SiteStats.KenticoMvpCount consecutive</span></div>
             </div>
         </aside>
     </div>
