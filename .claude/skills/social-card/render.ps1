@@ -39,7 +39,7 @@ if (-not $Output) {
     if ($Template -eq 'default') {
         $Output = "$images/social-card.png"
     }
-    elseif ($Page -match '^/?[a-z0-9-]+(/[a-z0-9-]+)*$') {
+    elseif ($Page -match '^/?[a-z0-9!-]+(/[a-z0-9!-]+)*$') {
         $Output = "$images/social/$($Page.TrimStart('/')).png"
     }
     else {

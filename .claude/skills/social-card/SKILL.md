@@ -15,8 +15,9 @@ Read the post and look at its images, then recommend one option and say why. Agr
 |---|---|
 | `image` | The post has a strong image, at least 1200px wide, that still makes sense when cropped to 1200 x 630. Add `-NoBadge` to leave out the `liam@goldfinch` badge. |
 | `title-image` | The post has a useful screenshot or diagram that is too small or the wrong shape to fill the card. |
-| `title` | There is no useful image, but the post needs its own card. |
-| None | There is no useful image and the post won't be shared much. The page uses the default card. |
+| `title` | There is no useful image. Every blog post has at least this card. |
+
+Pages that are not blog posts use the default card.
 
 Prefer a template with a real image. Google advises against generic logos and text-heavy images, and link previews usually show the title anyway. A finished feature, a diagram or a before and after works better than a settings dialog.
 
@@ -32,12 +33,13 @@ Build the E2E project once, because the script uses its copy of Playwright. Then
 
 The script saves the image where the site looks for it. To compare options first, add `-Output` with a path outside the repo.
 
-Look at the result before you show it to the user. Check that the title isn't cramped, the image is sharp and nothing important is cropped. Shorten a long title if it helps.
+Look at the result before you show it to the user. Check that the title isn't cramped, the image is sharp and nothing important is cropped. Shorten a long title if it helps. Crop a screenshot to its main part first, so it is clear in a small preview, but keep the crop at least 560px wide. A smaller one is enlarged and looks blurry.
 
 ## Publish
 
 - Commit the image. It must be deployed before the post is shared, so merge it before the post is published.
 - Restart the local site to see a new image, because the site lists the images when it starts.
+- If a post's title changes, render its card again.
 - If a page's URL changes, rename its image. The `EveryImage_BelongsToAPage` test lists images that have no page.
 - If the link was shared before, refresh its preview, for example with LinkedIn's Post Inspector.
 
