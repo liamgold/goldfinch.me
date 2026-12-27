@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 
 using CMS.ContentEngine;
+using CMS.ContentEngine.Internal;
 using CMS.DataEngine;
 using CMS.Helpers;
 using CMS.Websites;
@@ -21,15 +22,43 @@ public class BlogPostService : IBlogPostService
     private readonly IContentQueryExecutor _executor;
     private readonly IWebsiteChannelContext _websiteChannelContext;
     private readonly IProgressiveCache _progressiveCache;
+    private readonly IInfoProvider<ContentItemCommonDataInfo> _commonDataInfoProvider;
 
     public BlogPostService(
         IContentQueryExecutor executor,
         IWebsiteChannelContext websiteChannelContext,
-        IProgressiveCache progressiveCache)
+        IProgressiveCache progressiveCache,
+        IInfoProvider<ContentItemCommonDataInfo> commonDataInfoProvider)
     {
         _executor = executor;
         _websiteChannelContext = websiteChannelContext;
         _progressiveCache = progressiveCache;
+        _commonDataInfoProvider = commonDataInfoProvider;
+    }
+
+    public async Task<IReadOnlyList<string>> GetHeadings(BlogPost post)
+    {
+        var fields = post.SystemFields;
+
+        return await _progressiveCache.LoadAsync(async (cs) =>
+        {
+            cs.CacheDependency = CacheHelper.GetCacheDependency(
+            [
+                $"webpageitem|byid|{fields.WebPageItemID}",
+            ]);
+
+            // Content queries don't return the Page Builder JSON, so read it from the common data.
+            var commonData = await _commonDataInfoProvider.Get()
+                .Columns(nameof(ContentItemCommonDataInfo.ContentItemCommonDataVisualBuilderWidgets))
+                .WhereEquals(nameof(ContentItemCommonDataInfo.ContentItemCommonDataContentItemID), fields.ContentItemID)
+                .WhereEquals(nameof(ContentItemCommonDataInfo.ContentItemCommonDataContentLanguageID), fields.ContentItemCommonDataContentLanguageID)
+                .WhereEquals(nameof(ContentItemCommonDataInfo.ContentItemCommonDataVersionStatus), (int)VersionStatus.Published)
+                .TopN(1)
+                .GetEnumerableTypedResultAsync();
+
+            return BlogPostHeadingExtractor.Extract(commonData.FirstOrDefault()?.ContentItemCommonDataVisualBuilderWidgets);
+        },
+        new CacheSettings(CacheDuration.Hour, nameof(BlogPostService), nameof(GetHeadings), fields.WebPageItemID, fields.ContentItemCommonDataContentLanguageID));
     }
 
     public async Task<BlogPost?> GetBlogPost(int webPageItemID)

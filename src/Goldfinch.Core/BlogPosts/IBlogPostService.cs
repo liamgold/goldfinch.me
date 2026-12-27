@@ -48,4 +48,11 @@ public interface IBlogPostService
     /// <param name="count">The maximum number of posts to return.</param>
     /// <returns>The related blog posts.</returns>
     Task<IEnumerable<BlogPost>> GetRelatedBlogPosts(BlogPost post, int count);
+
+    /// <summary>
+    /// Retrieves the section headings of a published post, in page order.
+    /// </summary>
+    /// <param name="post">The post to read.</param>
+    /// <returns>The headings, or an empty list if the post has none.</returns>
+    Task<IReadOnlyList<string>> GetHeadings(BlogPost post);
 }
