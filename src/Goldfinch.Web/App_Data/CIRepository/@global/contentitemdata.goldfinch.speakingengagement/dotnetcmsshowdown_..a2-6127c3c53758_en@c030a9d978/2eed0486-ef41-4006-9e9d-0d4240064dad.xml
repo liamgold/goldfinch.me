@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentitemdata.goldfinch.speakingengagement>
+  <ContentItemDataCommonDataID>
+    <GUID>c4a9cd7a-9b4e-41e0-a5a2-6127c3c53758</GUID>
+    <ObjectType>cms.contentitemcommondata</ObjectType>
+    <Parent>
+      <CodeName>DotNetCmsShowdown</CodeName>
+      <GUID>e053e268-4e74-49b6-be65-300c43974244</GUID>
+      <ObjectType>cms.contentitem</ObjectType>
+    </Parent>
+  </ContentItemDataCommonDataID>
+  <ContentItemDataGUID>2eed0486-ef41-4006-9e9d-0d4240064dad</ContentItemDataGUID>
+  <Description>
+    <![CDATA[We're bringing together MVPs from Umbraco, Kentico, and Optimizely for an engaging debate and open forum discussion. This is your chance to hear directly from experts in each platform, understand their strengths and trade-offs, and ask the questions that matter to your projects.]]>
+  </Description>
+  <EventDate>2026-05-06 23:00:00Z</EventDate>
+  <EventLocation>Leeds, UK</EventLocation>
+  <EventName>Umbraco Leeds Meetup</EventName>
+  <RecordingLink>https://www.youtube.com/watch?v=K6DYzRxZhJk</RecordingLink>
+  <Title>.NET CMS Showdown: Three Platforms, One Discussion</Title>
+</contentitemdata.goldfinch.speakingengagement>

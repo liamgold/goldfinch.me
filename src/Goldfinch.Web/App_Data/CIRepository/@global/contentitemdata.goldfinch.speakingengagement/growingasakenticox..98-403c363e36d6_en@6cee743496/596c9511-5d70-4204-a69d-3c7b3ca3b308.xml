@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentitemdata.goldfinch.speakingengagement>
+  <ContentItemDataCommonDataID>
+    <GUID>f116b9a4-7634-4660-8c98-403c363e36d6</GUID>
+    <ObjectType>cms.contentitemcommondata</ObjectType>
+    <Parent>
+      <CodeName>GrowingAsAKenticoXperienceDeveloper</CodeName>
+      <GUID>c5223faf-876c-4bd2-aeea-4093508bcdc5</GUID>
+      <ObjectType>cms.contentitem</ObjectType>
+    </Parent>
+  </ContentItemDataCommonDataID>
+  <ContentItemDataGUID>596c9511-5d70-4204-a69d-3c7b3ca3b308</ContentItemDataGUID>
+  <Description>
+    <![CDATA[Shared insights on Kentico Xperience 13 features and presented a talk on developer growth, highlighting valuable resources and strategies for learning Kentico Xperience.]]>
+  </Description>
+  <EventDate>2021-10-14 23:00:00Z</EventDate>
+  <EventLocation>Online</EventLocation>
+  <EventName>Ask the Experts #8</EventName>
+  <RecordingLink>https://www.youtube.com/watch?v=XvOntW485Pw</RecordingLink>
+  <Title>Growing as a Kentico Xperience Developer</Title>
+</contentitemdata.goldfinch.speakingengagement>
