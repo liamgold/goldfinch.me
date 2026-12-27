@@ -4,13 +4,13 @@
     "net10.0": {
       "Kentico.Xperience.Admin": {
         "type": "Direct",
-        "requested": "[32.0.0, )",
-        "resolved": "32.0.0",
-        "contentHash": "iT9hiKoG4rvWQlsYTA/nv2AvG4vLjZ+LAfg0rnCbRZESIgM+7ysDI+jqf6prTFEK1TV7LxbA+8CUHvyZijoNVg==",
+        "requested": "[32.0.2, )",
+        "resolved": "32.0.2",
+        "contentHash": "EAqj6kSaZW1xAg376Q/xNiRuzC+6nNNLbsIv1AqiqeV+b1XJgR4O1p+tDmlCzvrF11iegUgbUbm7pSvx4H8KLA==",
         "dependencies": {
           "Azure.AI.OpenAI": "2.1.0",
           "Kentico.Aira.Client": "6.1.0",
-          "Kentico.Xperience.WebApp": "[32.0.0]",
+          "Kentico.Xperience.WebApp": "[32.0.2]",
           "Microsoft.Agents.AI": "1.28.0",
           "Microsoft.Agents.AI.OpenAI": "1.28.0",
           "Microsoft.Agents.AI.Workflows": "1.28.0",
@@ -22,26 +22,26 @@
       },
       "Kentico.Xperience.AzureStorage": {
         "type": "Direct",
-        "requested": "[32.0.0, )",
-        "resolved": "32.0.0",
-        "contentHash": "7KzmLBYc6Gl9WznL8gWv7+l+rU+AFLa6BUghn/LK2FjuYZog2ZGrRL21jx18TgbVNpJCSrE3lx3JObb/XJqQVg==",
+        "requested": "[32.0.2, )",
+        "resolved": "32.0.2",
+        "contentHash": "DhC9TmaurWPZOJCaicwP/D++wQz1uC+4O8qMRHARWxJJabmgkFmixVv2Dp6n4JlQQg0muYrHFYYG4VrB56BIFA==",
         "dependencies": {
           "Azure.Storage.Blobs": "12.30.2",
-          "Kentico.Xperience.Core": "32.0.0",
+          "Kentico.Xperience.Core": "32.0.2",
           "Newtonsoft.Json": "13.0.4",
           "System.IO.Hashing": "10.0.15"
         }
       },
       "Kentico.Xperience.ManagementApi": {
         "type": "Direct",
-        "requested": "[32.0.0, )",
-        "resolved": "32.0.0",
-        "contentHash": "CmWz4G/TNs0wWUvU4HXcLEKd1+Uqemhks+u90zdiURjLIB+spHbEpIgeBeUOdTGrtgms4OErrO/XbqdK8w9sPg==",
+        "requested": "[32.0.2, )",
+        "resolved": "32.0.2",
+        "contentHash": "hY/uyKE0euW8s4DRqB0BGrdAU8fm/iMgNewGtw14jcF9YbfqY5GY1vCHJecnRS9ilf9geVwJyagAF3J3oanp7w==",
         "dependencies": {
           "Asp.Versioning.Mvc": "10.2.1",
           "Asp.Versioning.Mvc.ApiExplorer": "10.2.1",
-          "Kentico.Xperience.Admin": "32.0.0",
-          "Kentico.Xperience.Core": "32.0.0",
+          "Kentico.Xperience.Admin": "32.0.2",
+          "Kentico.Xperience.Core": "32.0.2",
           "NJsonSchema": "11.6.2",
           "Swashbuckle.AspNetCore": "10.2.3",
           "Vogen": "8.0.7"
@@ -60,15 +60,15 @@
       },
       "Kentico.Xperience.WebApp": {
         "type": "Direct",
-        "requested": "[32.0.0, )",
-        "resolved": "32.0.0",
-        "contentHash": "L7FClmQ8hPUkDVHns1Fn++4Z6227f4r0fkNh8tCRWqL+Dyl/EUbGz3LfLje6bQx/Pk+03UF7zo3psjYhmRx6vA==",
+        "requested": "[32.0.2, )",
+        "resolved": "32.0.2",
+        "contentHash": "zAr6PZN+amazqjUYqL2OWZBYux7cuu9es4wT4bwwG1FjWrxsrQPzTZtIcH/MVWTm5n01XuapqsUN6jc/4muRKA==",
         "dependencies": {
           "CommandLineParser": "2.9.1",
           "HotChocolate.AspNetCore": "16.7.8",
           "HotChocolate.Data": "16.7.8",
           "HtmlSanitizer": "11.0.74",
-          "Kentico.Xperience.Core": "[32.0.0]",
+          "Kentico.Xperience.Core": "[32.0.2]",
           "Microsoft.Extensions.FileProviders.Embedded": "10.0.15"
         }
       },
@@ -686,8 +686,8 @@
       },
       "Kentico.Xperience.Core": {
         "type": "Transitive",
-        "resolved": "32.0.0",
-        "contentHash": "MrdjQ4HwV3EcNfhj25xgEDK4MNNL3ClfBbc9cS+vVeescqOckhMmCA1kfZR5/1aCW6fExbtkr3Kx4/+L8LUxWA==",
+        "resolved": "32.0.2",
+        "contentHash": "r3Ff89MFT2MiPPecgJm5Ntt6jjPaEQqzkAHezTWK1BJpE/QMUr/ypGZj+40p5XCFxIDRMTN8UIWrMVZduhozTA==",
         "dependencies": {
           "AngleSharp": "1.11.0",
           "Kentico.Aira.Client": "6.1.0",
@@ -704,22 +704,22 @@
       },
       "Kentico.Xperience.Lucene.Admin": {
         "type": "Transitive",
-        "resolved": "16.0.0",
-        "contentHash": "33Hj3yZlpko/Ny9ELfpx3M4elere103+LI5Xnljh+0gHLkUfqxmyKxrCGk5D+laRtUdJkG2pMIHL4dhsXxNnfQ==",
+        "resolved": "16.0.2",
+        "contentHash": "Jp/Ibyj5+x+9YLtDICX6DWM4LxOr+wb+fQSFXDXoshNTDZElSDeWMSerIro0OmI7iztjO5HGVZSRXigP5GmkLg==",
         "dependencies": {
           "Kentico.Xperience.Admin": "31.6.0",
-          "Kentico.Xperience.Lucene.Core": "16.0.0"
+          "Kentico.Xperience.Lucene.Core": "16.0.2"
         }
       },
       "Kentico.Xperience.Lucene.Core": {
         "type": "Transitive",
-        "resolved": "16.0.0",
-        "contentHash": "VDt5OdoNHC4BQJq0lXxGZlSdg2GYI19Heau39uKb6NBz5UHFsRvQkije9dchQHs8ZWzZpQi7QYangRV8TiGnZQ==",
+        "resolved": "16.0.2",
+        "contentHash": "pq3cJQq3gB6chc3xIxJG6DaX59zN7gGAHRoc3iCMb1YOY/x++be/yYsEhF20II/a639Rs7XGRhVvxhlmMJJNhw==",
         "dependencies": {
           "Kentico.Xperience.Core": "31.6.0",
           "Lucene.Net": "4.8.0-beta00018",
-          "Lucene.Net.Analysis.Common": "4.8.0-beta00017",
-          "Lucene.Net.Facet": "4.8.0-beta00017"
+          "Lucene.Net.Analysis.Common": "4.8.0-beta00018",
+          "Lucene.Net.Facet": "4.8.0-beta00018"
         }
       },
       "Lucene.Net": {
@@ -732,36 +732,36 @@
       },
       "Lucene.Net.Analysis.Common": {
         "type": "Transitive",
-        "resolved": "4.8.0-beta00017",
-        "contentHash": "rPpmww/HgwEwhvfvZgdWITxFsWRoCEpP3+WQBFgbGxTn4eLDr3U/oFoe8KS+8jUNAl2+5atErDrW5JOcFG+gcQ==",
+        "resolved": "4.8.0-beta00018",
+        "contentHash": "35M1i4enb8rVeqXiKgDJzgqYDa5VtpgI2sK5gYg1Yd9kmpjPmaLHgN9/rGyHd67XWhT7fh0X8UuXu70PH58pcA==",
         "dependencies": {
-          "Lucene.Net": "4.8.0-beta00017"
+          "Lucene.Net": "4.8.0-beta00018"
         }
       },
       "Lucene.Net.Facet": {
         "type": "Transitive",
-        "resolved": "4.8.0-beta00017",
-        "contentHash": "LVxGwgRAVq9XdwvNfgCB8OH+ou40I0E1NYN53muPjQK5oUY+HpkgkFUhTFSHdajWWj7xFI1f+UFB23iweoVf2w==",
+        "resolved": "4.8.0-beta00018",
+        "contentHash": "UFrl9PMdisbgu8tah9/OhzDmY4DL0xfcj3Tlv7wAsvHuAmyHvDC6NlTKf6vEIpay1qBXeq7VATelL8PSoaacLA==",
         "dependencies": {
-          "Lucene.Net.Join": "4.8.0-beta00017",
-          "Lucene.Net.Queries": "4.8.0-beta00017"
+          "Lucene.Net.Join": "4.8.0-beta00018",
+          "Lucene.Net.Queries": "4.8.0-beta00018"
         }
       },
       "Lucene.Net.Grouping": {
         "type": "Transitive",
-        "resolved": "4.8.0-beta00017",
-        "contentHash": "nzMGvz0b1cedS8KKOlglJQJpyz8fT0ojgXFkgSkLLhwPNbMPwVoBsR7RlZs1FrF60Oz369O3Pm1a+MIr52KcLQ==",
+        "resolved": "4.8.0-beta00018",
+        "contentHash": "tTS+vGreTK+zviFG4AXsiUYNqgM230V2ejVnNsAYjj++5kSpyXAM4s7EHIhopbRuLFHk6GGbsdSYyH6Z6VYnGg==",
         "dependencies": {
-          "Lucene.Net": "4.8.0-beta00017",
-          "Lucene.Net.Queries": "4.8.0-beta00017"
+          "Lucene.Net": "4.8.0-beta00018",
+          "Lucene.Net.Queries": "4.8.0-beta00018"
         }
       },
       "Lucene.Net.Join": {
         "type": "Transitive",
-        "resolved": "4.8.0-beta00017",
-        "contentHash": "WcJl4O6t3iXiXwXHnhmbVCO7C6ilPxabBCsdW/auQN0lrDpbVIcHorCxwd199fGBEQnk7wbl5pPnk8nw/VK4eQ==",
+        "resolved": "4.8.0-beta00018",
+        "contentHash": "5gTVm55DtrBQkWxuP40XyQByN0ZTpuqpWZQ//aYPQ0nxJQVH80Z0oqdL8VY136XvdGB3/gTBEhKTYJfWK1QreA==",
         "dependencies": {
-          "Lucene.Net.Grouping": "4.8.0-beta00017"
+          "Lucene.Net.Grouping": "4.8.0-beta00018"
         }
       },
       "Lucene.Net.Memory": {
@@ -1282,17 +1282,17 @@
         "type": "Project",
         "dependencies": {
           "Goldfinch.Core": "[1.0.0, )",
-          "Kentico.Xperience.Admin": "[32.0.0, )",
-          "Kentico.Xperience.WebApp": "[32.0.0, )"
+          "Kentico.Xperience.Admin": "[32.0.2, )",
+          "Kentico.Xperience.WebApp": "[32.0.2, )"
         }
       },
       "goldfinch.core": {
         "type": "Project",
         "dependencies": {
           "AngleSharp": "[1.11.1, )",
-          "Kentico.Xperience.Admin": "[32.0.0, )",
-          "Kentico.Xperience.Lucene": "[16.0.0, )",
-          "Kentico.Xperience.WebApp": "[32.0.0, )",
+          "Kentico.Xperience.Admin": "[32.0.2, )",
+          "Kentico.Xperience.Lucene": "[16.0.2, )",
+          "Kentico.Xperience.WebApp": "[32.0.2, )",
           "Lucene.Net.Highlighter": "[4.8.0-beta00018, )",
           "OpenAI": "[2.15.0, )",
           "ReverseMarkdown": "[6.4.1, )",
@@ -1307,12 +1307,12 @@
       },
       "Kentico.Xperience.Lucene": {
         "type": "CentralTransitive",
-        "requested": "[16.0.0, )",
-        "resolved": "16.0.0",
-        "contentHash": "nRexx48lKXsWafJQ53wTZo7kRJ5gM760D33lu6c4xaOOC3B0HROfl7dnm2JA5WwePb7bL1EFy8Ju/EHd/cMQuw==",
+        "requested": "[16.0.2, )",
+        "resolved": "16.0.2",
+        "contentHash": "/r0MeK3Hwas+heMxuA8OwAe+U+scYWLg8dGXFm+PEm/4DR5FWhUeHJLntCU4WCRZFgQVkKXJQmakbzUhh+JsfA==",
         "dependencies": {
-          "Kentico.Xperience.Lucene.Admin": "16.0.0",
-          "Kentico.Xperience.Lucene.Core": "16.0.0"
+          "Kentico.Xperience.Lucene.Admin": "16.0.2",
+          "Kentico.Xperience.Lucene.Core": "16.0.2"
         }
       },
       "Lucene.Net.Highlighter": {
