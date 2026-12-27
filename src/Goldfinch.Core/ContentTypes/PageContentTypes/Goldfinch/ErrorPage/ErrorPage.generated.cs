@@ -42,18 +42,6 @@ namespace Goldfinch.Core.ContentTypes
 
 
 		/// <summary>
-		/// ErrorTitle.
-		/// </summary>
-		public string ErrorTitle { get; set; }
-
-
-		/// <summary>
-		/// ErrorText.
-		/// </summary>
-		public string ErrorText { get; set; }
-
-
-		/// <summary>
 		/// BaseContentTitle.
 		/// </summary>
 		public string BaseContentTitle { get; set; }

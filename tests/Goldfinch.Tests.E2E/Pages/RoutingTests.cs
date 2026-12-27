@@ -33,4 +33,15 @@ public class RoutingTests : PlaywrightTestBase
         await Expect(Page.Locator("h1.arcade__title")).ToBeVisibleAsync();
         await Expect(Page.Locator("header").First).ToBeVisibleAsync();
     }
+
+    [Fact]
+    public async Task ServerErrorPage_ShowsMessageAndRetryLink()
+    {
+        // Requested directly, because a test can't make the live site throw.
+        await Page!.GotoAsync($"{BaseUrl}/error/500");
+
+        await Expect(Page.Locator("h1.arcade__title")).ToHaveTextAsync("Tilt");
+        await Expect(Page.Locator(".arcade__message")).ToContainTextAsync("The server encountered an error");
+        await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Press start to retry" })).ToBeVisibleAsync();
+    }
 }
