@@ -1,0 +1,75 @@
+/* Shared styles for every social card. Colours match the site's variables in global.css. */
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../../../src/Goldfinch.Web/wwwroot/fonts/jetbrains-mono-variable-latin.woff2') format('woff2');
+  font-weight: 100 800;
+}
+
+:root {
+  --bg: #0c0d0f;
+  --bg-2: #181a1f;
+  --border-hot: #3a3e46;
+  --fg: #e8e4d6;
+  --fg-muted: #a8a49a;
+  --fg-dim: #949188;
+  --accent: #f5a524;
+  --accent-hot: #ffc04c;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  position: relative;
+  width: 1200px;
+  height: 630px;
+  overflow: hidden;
+  color: var(--fg);
+  font-family: 'JetBrains Mono', monospace;
+  background: radial-gradient(ellipse 620px 520px at 88% 45%, rgba(245, 165, 36, 0.2), transparent 75%), var(--bg);
+}
+
+/* Orange strip along the bottom */
+body::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hot));
+}
+
+/* card.js shrinks the heading until it fits this box. */
+.heading {
+  position: absolute;
+  top: 72px;
+  left: 72px;
+  width: 1056px;
+  height: 400px;
+}
+
+h1 { font-size: 92px; font-weight: 700; line-height: 1.18; letter-spacing: -0.03em; }
+.dim { color: var(--fg-dim); }
+.accent { color: var(--accent); }
+
+.badge {
+  position: absolute;
+  bottom: 62px;
+  left: 72px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--fg-muted);
+  font-size: 28px;
+}
+.badge::before {
+  content: '~';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hot));
+  color: var(--bg);
+  font-size: 36px;
+  font-weight: 700;
+}

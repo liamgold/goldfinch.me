@@ -7,6 +7,7 @@ using CMS.Websites;
 
 using Goldfinch.Core.BlogPosts;
 using Goldfinch.Core.ContentTypes;
+using Goldfinch.Core.SEO;
 using Goldfinch.Core.SEO.Constants;
 using Goldfinch.Core.Site;
 using Goldfinch.Web.Features.BlogDetail;
@@ -33,19 +34,22 @@ public class BlogDetailController : Controller
     private readonly IWebPageUrlRetriever _webPageUrlRetriever;
     private readonly IWebPageDataContextRetriever _webPageDataContextRetriever;
     private readonly IPreferredLanguageRetriever _preferredLanguageRetriever;
+    private readonly ISocialImageService _socialImageService;
 
     public BlogDetailController(
         IBlogPostService blogPostService,
         IBlogTagService blogTagService,
         IWebPageDataContextRetriever webPageDataContextRetriever,
         IWebPageUrlRetriever webPageUrlRetriever,
-        IPreferredLanguageRetriever preferredLanguageRetriever)
+        IPreferredLanguageRetriever preferredLanguageRetriever,
+        ISocialImageService socialImageService)
     {
         _blogPostService = blogPostService;
         _blogTagService = blogTagService;
         _webPageDataContextRetriever = webPageDataContextRetriever;
         _webPageUrlRetriever = webPageUrlRetriever;
         _preferredLanguageRetriever = preferredLanguageRetriever;
+        _socialImageService = socialImageService;
     }
 
     public async Task<IActionResult> Index()
@@ -113,6 +117,13 @@ public class BlogDetailController : Controller
         if (viewModel.Tags.Count > 0)
         {
             blogPost.Keywords = string.Join(", ", viewModel.Tags.Select(t => t.Label));
+        }
+
+        // The default card says nothing about the post, so leave it out.
+        var image = _socialImageService.GetSocialImage(Request.Path);
+        if (!image.IsDefault)
+        {
+            blogPost.Image = new Uri($"{SiteConstants.SITE_URL}{image.Path}");
         }
 
         var webPage = new WebPage

@@ -254,7 +254,7 @@ public class HtmlToMarkdownConverter : IHtmlToMarkdownConverter
     }
 
     private static string? Meta(IDocument document, string attribute, string name) =>
-        NullIfEmpty(document.QuerySelector($"meta[{attribute}='{name}']")?.GetAttribute("content"));
+        NullIfEmpty(document.QuerySelector($"meta[{attribute}='{name}']:not([data-markdown-exclude])")?.GetAttribute("content"));
 
     private static string? NullIfEmpty(string? value) =>
         string.IsNullOrWhiteSpace(value) ? null : value.Trim();

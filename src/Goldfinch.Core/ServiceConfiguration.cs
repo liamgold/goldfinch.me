@@ -29,6 +29,7 @@ public static class ServiceConfiguration
             .AddScoped<IErrorPageService, ErrorPageService>()
             .AddSingleton<IPublicSpeakingService, PublicSpeakingService>()
             .AddSingleton<ISitemapService, SitemapService>()
+            .AddSingleton<ISocialImageService, SocialImageService>()
             .AddSingleton<WebScraperHtmlSanitizer>()
             .AddSingleton<IHtmlToMarkdownConverter, HtmlToMarkdownConverter>()
             .AddSingleton<IAgentSearchService, AgentSearchService>()

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Title and image card</title>
+  <link rel="stylesheet" href="card.css">
+  <style>
+    .heading { width: 460px; }
+    h1 { font-size: 50px; }
+    .frame {
+      position: absolute;
+      top: 72px;
+      right: 72px;
+      width: 556px;
+      height: 476px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Fills the frame's width or height, whichever it reaches first. */
+    .frame img {
+      width: 100%;
+      max-height: 100%;
+      object-fit: cover;
+      object-position: top left;
+      border: 2px solid var(--border-hot);
+      border-radius: 14px;
+      background: var(--bg-2);
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+  </style>
+</head>
+<body>
+  <div class="heading"><h1 data-title>Post title</h1></div>
+  <div class="frame"><img data-image alt=""></div>
+  <div class="badge">liam@goldfinch</div>
+  <script src="card.js"></script>
+</body>
+</html>
