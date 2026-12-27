@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentitemdata.goldfinch.speakingengagement>
+  <ContentItemDataCommonDataID>
+    <GUID>7ff87b26-a482-4851-b048-3a576e82ec0f</GUID>
+    <ObjectType>cms.contentitemcommondata</ObjectType>
+    <Parent>
+      <CodeName>XperienceByKentico2023TechnicalWebinar1</CodeName>
+      <GUID>c7d529b4-b891-4c9a-949d-32fb0c423dc7</GUID>
+      <ObjectType>cms.contentitem</ObjectType>
+    </Parent>
+  </ContentItemDataCommonDataID>
+  <ContentItemDataGUID>0503cdbb-e9eb-4d9e-a83d-a3c81b7ad8e9</ContentItemDataGUID>
+  <Description>
+    <![CDATA[A discussion on Xperience by Kentico, covering admin customization basics.]]>
+  </Description>
+  <EventDate>2023-07-10 23:00:00Z</EventDate>
+  <EventLocation>Online</EventLocation>
+  <EventName>Virtual Webinar</EventName>
+  <RecordingLink>https://www.youtube.com/watch?v=p9QWLgshk54</RecordingLink>
+  <Title>Xperience by Kentico - 2023 Technical Webinar #1</Title>
+</contentitemdata.goldfinch.speakingengagement>

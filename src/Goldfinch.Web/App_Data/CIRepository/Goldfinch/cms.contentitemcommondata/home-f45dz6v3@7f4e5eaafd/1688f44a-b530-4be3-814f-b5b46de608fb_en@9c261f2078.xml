@@ -1,6 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <cms.contentitemcommondata>
   <BaseContentTitle>Home</BaseContentTitle>
+  <ContentItemCommonDataAiProvenance>
+    <![CDATA[{"e3540499-98ce-474e-b8d2-49cdfaf0544f":{"AiProvenanceOrigin":"AiGenerated"},"281c0b66-b52b-4bfe-a696-a34ade0b2a0f":{"AiProvenanceOrigin":"AiGenerated"}}]]>
+  </ContentItemCommonDataAiProvenance>
   <ContentItemCommonDataContentItemID>
     <CodeName>Home-f45dz6v3</CodeName>
     <GUID>de42ab4e-52b1-44dd-9243-c90c4dec9c68</GUID>
@@ -14,7 +17,7 @@
   <ContentItemCommonDataGUID>1688f44a-b530-4be3-814f-b5b46de608fb</ContentItemCommonDataGUID>
   <ContentItemCommonDataIsLatest>True</ContentItemCommonDataIsLatest>
   <ContentItemCommonDataIsMainVariation>True</ContentItemCommonDataIsMainVariation>
-  <ContentItemCommonDataLastPublishedWhen>2026-04-19 14:02:53Z</ContentItemCommonDataLastPublishedWhen>
+  <ContentItemCommonDataLastPublishedWhen>2026-12-27 21:21:59Z</ContentItemCommonDataLastPublishedWhen>
   <ContentItemCommonDataVersionStatus>2</ContentItemCommonDataVersionStatus>
   <ContentItemCommonDataVisualBuilderTemplateConfiguration>
 <![CDATA[
@@ -26,6 +29,9 @@
 ]]>
   </ContentItemCommonDataVisualBuilderTemplateConfiguration>
   <SeoShortDescription>
-    <![CDATA[Explore expert insights on Kentico Xperience and .NET development. Access valuable blog posts, tutorials, and updates to enhance your projects and secure your applications.]]>
+    <![CDATA[Liam Goldfinch writes about Xperience by Kentico, .NET and AI tooling. Practical notes from a Kentico MVP and Principal Systems Engineer in Yorkshire.]]>
   </SeoShortDescription>
+  <SeoTitle>
+    <![CDATA[Liam Goldfinch · Kentico & .NET blog]]>
+  </SeoTitle>
 </cms.contentitemcommondata>

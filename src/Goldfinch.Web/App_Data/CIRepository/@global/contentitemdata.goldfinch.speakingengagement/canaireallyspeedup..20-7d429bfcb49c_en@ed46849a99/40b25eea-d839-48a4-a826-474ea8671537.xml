@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentitemdata.goldfinch.speakingengagement>
+  <ContentItemDataCommonDataID>
+    <GUID>34164b9f-7a04-40d8-9e20-7d429bfcb49c</GUID>
+    <ObjectType>cms.contentitemcommondata</ObjectType>
+    <Parent>
+      <CodeName>CanAIReallySpeedUpXperienceProjectDelivery</CodeName>
+      <GUID>a3c63bcc-c291-4786-a6c0-226e78dea0e7</GUID>
+      <ObjectType>cms.contentitem</ObjectType>
+    </Parent>
+  </ContentItemDataCommonDataID>
+  <ContentItemDataGUID>40b25eea-d839-48a4-a826-474ea8671537</ContentItemDataGUID>
+  <Description>
+    <![CDATA[From specs to widgets to tests: using AI to cut project bottlenecks without cutting quality.]]>
+  </Description>
+  <EventDate>2025-11-05 00:00:00Z</EventDate>
+  <EventLocation>Prague, CZ</EventLocation>
+  <EventName>Kentico Connection 2025</EventName>
+  <Title>Can AI really speed up Xperience project delivery?</Title>
+</contentitemdata.goldfinch.speakingengagement>

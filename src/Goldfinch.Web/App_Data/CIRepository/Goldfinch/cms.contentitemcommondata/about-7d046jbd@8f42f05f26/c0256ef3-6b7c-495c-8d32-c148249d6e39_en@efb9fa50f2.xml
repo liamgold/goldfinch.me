@@ -4,6 +4,9 @@
   <BaseContentTitle>
     <![CDATA[Hello, I'm Liam.]]>
   </BaseContentTitle>
+  <ContentItemCommonDataAiProvenance>
+    <![CDATA[{"281c0b66-b52b-4bfe-a696-a34ade0b2a0f":{"AiProvenanceOrigin":"AiGenerated"}}]]>
+  </ContentItemCommonDataAiProvenance>
   <ContentItemCommonDataContentItemID>
     <CodeName>About-7d046jbd</CodeName>
     <GUID>a967a64c-dd0f-497a-b6ae-51d5b2a5c1b5</GUID>
@@ -17,7 +20,7 @@
   <ContentItemCommonDataGUID>c0256ef3-6b7c-495c-8d32-c148249d6e39</ContentItemCommonDataGUID>
   <ContentItemCommonDataIsLatest>True</ContentItemCommonDataIsLatest>
   <ContentItemCommonDataIsMainVariation>True</ContentItemCommonDataIsMainVariation>
-  <ContentItemCommonDataLastPublishedWhen>2026-04-20 19:10:30Z</ContentItemCommonDataLastPublishedWhen>
+  <ContentItemCommonDataLastPublishedWhen>2026-12-27 21:22:00Z</ContentItemCommonDataLastPublishedWhen>
   <ContentItemCommonDataVersionStatus>2</ContentItemCommonDataVersionStatus>
   <ContentItemCommonDataVisualBuilderTemplateConfiguration>
 <![CDATA[
@@ -76,6 +79,8 @@
 ]]>
   </ContentItemCommonDataVisualBuilderWidgets>
   <SeoCanonicalUrl />
-  <SeoShortDescription />
+  <SeoShortDescription>
+    <![CDATA[I'm Liam Goldfinch, a Principal Systems Engineer at IDHL and Kentico MVP since 2022. Read about my work, my stack and how to get in touch.]]>
+  </SeoShortDescription>
   <SeoTitle>About</SeoTitle>
 </cms.contentitemcommondata>

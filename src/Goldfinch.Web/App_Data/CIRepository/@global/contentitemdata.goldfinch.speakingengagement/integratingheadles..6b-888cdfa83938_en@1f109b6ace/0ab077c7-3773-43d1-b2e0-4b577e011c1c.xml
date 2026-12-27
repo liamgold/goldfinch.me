@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<contentitemdata.goldfinch.speakingengagement>
+  <ContentItemDataCommonDataID>
+    <GUID>af464aea-6e5a-4f28-856b-888cdfa83938</GUID>
+    <ObjectType>cms.contentitemcommondata</ObjectType>
+    <Parent>
+      <CodeName>IntegratingHeadlessShopifyWithXperience</CodeName>
+      <GUID>90e95a14-92d7-4e19-9b03-219722a090b8</GUID>
+      <ObjectType>cms.contentitem</ObjectType>
+    </Parent>
+  </ContentItemDataCommonDataID>
+  <ContentItemDataGUID>0ab077c7-3773-43d1-b2e0-4b577e011c1c</ContentItemDataGUID>
+  <Description>
+    <![CDATA[Learn how to seamlessly integrate Shopify with Xperience by Kentico for a powerful e-commerce solution. This session will cover the setup process, key features, and practical tips to enhance your online store. This topic is ideal for developers and digital strategists looking to optimize their e-commerce platforms.]]>
+  </Description>
+  <EventDate>2024-10-07 23:00:00Z</EventDate>
+  <EventLocation>Prague, CZ</EventLocation>
+  <EventName>Kentico Connection 2024</EventName>
+  <Title>
+    <![CDATA[Integrating Headless Shopify with Xperience by Kentico]]>
+  </Title>
+</contentitemdata.goldfinch.speakingengagement>
