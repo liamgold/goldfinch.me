@@ -65,6 +65,12 @@ public class AccessibilityTests : PlaywrightTestBase
         "/blog/guest-appearance-on-ask-the-experts",                // YouTube video
     ];
 
+    // Posts with a name too long for one line on a phone.
+    public static readonly TheoryData<string> PostsWithLongNames =
+    [
+        "/blog/setting-up-azure-key-vault-in-kentico-xperience-13",
+    ];
+
     [Theory]
     [MemberData(nameof(Pages))]
     public async Task Page_HasNoSeriousViolations(string path)
@@ -92,17 +98,20 @@ public class AccessibilityTests : PlaywrightTestBase
     [Theory]
     [MemberData(nameof(Pages))]
     [MemberData(nameof(PinnedPosts))]
-    public async Task Page_At320px_DoesNotScrollSideways(string path)
+    [MemberData(nameof(PostsWithLongNames))]
+    public async Task Page_At320px_FitsTheScreen(string path)
     {
         await Page!.SetViewportSizeAsync(320, 640);
         await GotoAsync($"{BaseUrl}{path}");
 
+        // Measure the body, not the root element. The CSS hides sideways overflow on phones, so the
+        // root always reports that it fits, even when content is cut off.
         var widths = await Page!.EvaluateAsync<int[]>(
-            "() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]");
+            "() => [document.body.scrollWidth, document.documentElement.clientWidth]");
 
         Assert.True(
             widths[0] <= widths[1],
-            $"{path} is {widths[0]}px wide at a {widths[1]}px viewport, so it scrolls sideways.");
+            $"{path} is {widths[0]}px wide at a {widths[1]}px viewport, so its right edge is cut off.");
     }
 
     private const string LatestPost = "latest";

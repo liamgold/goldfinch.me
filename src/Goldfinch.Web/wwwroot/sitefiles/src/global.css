@@ -1596,6 +1596,8 @@ a.pager-btn:hover {
 
 .post-article {
   min-width: 0;
+  /* Wrap long names, such as package names, that would be cut off on phones. */
+  overflow-wrap: break-word;
   max-width: 720px;
   justify-self: center;
   width: 100%;
@@ -3012,6 +3014,29 @@ mark {
   html,
   body {
     overflow-x: hidden;
+  }
+}
+
+/* The four home page stats need 385px to fit on one row. */
+@media (max-width: 384px) {
+  .hero-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 24px;
+  }
+}
+
+/* The logo text and the three header buttons need 356px. Below that, keep only
+   the logo mark, so the menu button isn't cut off. The text stays available to
+   screen readers, because it names the link. */
+@media (max-width: 359px) {
+  .brand-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
