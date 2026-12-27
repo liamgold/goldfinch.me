@@ -22,15 +22,18 @@ public class SEOViewComponent : ViewComponent
     private readonly IWebPageDataContextRetriever _webPageDataContextRetriever;
     private readonly IContentRetriever _contentRetriever;
     private readonly IBreadcrumbService _breadcrumbService;
+    private readonly ISocialImageService _socialImageService;
 
     public SEOViewComponent(
         IWebPageDataContextRetriever webPageDataContextRetriever,
         IContentRetriever contentRetriever,
-        IBreadcrumbService breadcrumbService)
+        IBreadcrumbService breadcrumbService,
+        ISocialImageService socialImageService)
     {
         _webPageDataContextRetriever = webPageDataContextRetriever;
         _contentRetriever = contentRetriever;
         _breadcrumbService = breadcrumbService;
+        _socialImageService = socialImageService;
     }
 
     public async Task<IViewComponentResult> InvokeAsync()
@@ -47,6 +50,7 @@ public class SEOViewComponent : ViewComponent
         var schema = await GetSchema(page);
 
         var pageUrl = HttpContext.Request.GetEncodedUrl();
+        var image = _socialImageService.GetSocialImage(HttpContext.Request.Path);
 
         var viewModel = new SEOViewModel
         {
@@ -55,12 +59,9 @@ public class SEOViewComponent : ViewComponent
             Url = pageUrl,
             ContentType = page.ContentTypeName,
             Schema = schema,
+            ImageUrl = UriHelper.BuildAbsolute(HttpContext.Request.Scheme, HttpContext.Request.Host, path: image.Path),
+            IsDefaultImage = image.IsDefault,
         };
-
-        //if (page.ContentTypeName.Equals(BlogPost.CONTENT_TYPE_NAME))
-        //{
-        //    viewModel.Image = "TODO - replace with a real image";
-        //}
 
         return View("~/Components/ViewComponents/SEO/SEO.cshtml", viewModel);
     }

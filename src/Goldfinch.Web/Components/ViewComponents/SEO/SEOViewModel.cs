@@ -8,7 +8,12 @@ public class SEOViewModel
 
     public required string ContentType { get; set; }
 
-    public string Image { get; set; } = string.Empty;
+    public required string ImageUrl { get; set; }
+
+    /// <summary>
+    /// Whether the image is the site-wide card, which stays out of the markdown for AI agents.
+    /// </summary>
+    public required bool IsDefaultImage { get; set; }
 
     public required string Url { get; set; }
 

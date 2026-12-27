@@ -12,6 +12,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0c0d0f">
+    @* Lets Google show large previews of the page's images, which Discover needs. *@
+    <meta name="robots" content="max-image-preview:large">
     @* Antiforgery token for the /api/ask fetch — sent back in the X-CSRF-TOKEN header. *@
     <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken">
     <vc:page-title />
