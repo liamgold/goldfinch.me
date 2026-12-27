@@ -151,33 +151,7 @@
         <div class="post-grid">
             @foreach (var post in Model.BlogPosts)
             {
-                <a class="post-card" href="@post.Url">
-                    <div class="post-card__head">
-                        <span class="post-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                        <span class="post-card__filename" aria-hidden="true" data-markdown-exclude>@post.Filename</span>
-                        <span class="post-card__mins">@post.ReadingMinutes min</span>
-                    </div>
-                    <div class="post-card__thumb" aria-hidden="true" data-markdown-exclude>
-                        <partial name="PartialViews/_PostCardDots" />
-                        <span class="post-card__thumb-text mono">#post</span>
-                    </div>
-                    <div class="post-card__body">
-                        <div class="post-card__meta">
-                            <span>@post.BlogPostDate.ToString("dd MMM yyyy")</span>
-                        </div>
-                        <h3 class="post-card__title">@post.Title</h3>
-                        <p class="post-card__summary">@post.Summary</p>
-                        @if (post.Tags.Count > 0)
-                        {
-                            <div class="post-card__tags">
-                                @foreach (var tag in post.Tags)
-                                {
-                                    <span class="tag-chip tag-chip--small mono"><span class="tag-chip__hash">#</span><span>@tag.Label</span></span>
-                                }
-                            </div>
-                        }
-                    </div>
-                </a>
+                <partial name="PartialViews/BlogPost" model="post" />
             }
         </div>
     }

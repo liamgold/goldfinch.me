@@ -28,8 +28,6 @@
         ("security",    "Security",      1),
     };
     *@
-
-    string FirstTag(string title) => "post";
 }
 
 @section schema {
@@ -175,7 +173,7 @@
                 </div>
                 <div class="featured-card__body">
                     <div class="featured-card__meta">
-                        <span>@Model.FeaturedPost.PublishedOn.ToString("dd MMM yyyy")</span>
+                        <time datetime="@Model.FeaturedPost.BlogPostDate.ToString("yyyy-MM-dd")">@Model.FeaturedPost.BlogPostDate.ToString("dd MMM yyyy")</time>
                         <span class="featured-card__sep">·</span>
                         <span class="meta-chip"><icon name="clock" size="12" /> @Model.FeaturedPost.ReadingMinutes min read</span>
                     </div>
@@ -212,33 +210,7 @@
             <div class="post-grid">
                 @foreach (var post in Model.RecentPosts)
                 {
-                    <a class="post-card" href="@post.Url">
-                        <div class="post-card__head">
-                            <span class="post-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                            <span class="post-card__filename" aria-hidden="true" data-markdown-exclude>@post.Filename</span>
-                            <span class="post-card__mins">@post.ReadingMinutes min</span>
-                        </div>
-                        <div class="post-card__thumb" aria-hidden="true" data-markdown-exclude>
-                            <partial name="PartialViews/_PostCardDots" />
-                            <span class="post-card__thumb-text mono">#@FirstTag(post.Title)</span>
-                        </div>
-                        <div class="post-card__body">
-                            <div class="post-card__meta">
-                                <span>@post.PublishedOn.ToString("dd MMM yyyy")</span>
-                            </div>
-                            <h3 class="post-card__title">@post.Title</h3>
-                            <p class="post-card__summary">@post.Summary</p>
-                            @if (post.Tags.Count > 0)
-                            {
-                                <div class="post-card__tags">
-                                    @foreach (var tag in post.Tags)
-                                    {
-                                        <span class="tag-chip tag-chip--small mono"><span class="tag-chip__hash">#</span><span>@tag.Label</span></span>
-                                    }
-                                </div>
-                            }
-                        </div>
-                    </a>
+                    <partial name="PartialViews/BlogPost" model="post" />
                 }
             </div>
         </section>
