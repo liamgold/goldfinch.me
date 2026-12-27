@@ -1,7 +1,6 @@
-using System;
 using System.Collections.Generic;
 
-using Goldfinch.Web.Features.BlogList;
+using Goldfinch.Web.Features.BlogDetail;
 
 namespace Goldfinch.Web.Features.Home;
 
@@ -9,9 +8,9 @@ public class HomePageViewModel
 {
     public required Core.ContentTypes.Home Page { get; init; }
 
-    public HomeFeaturedPost? FeaturedPost { get; init; }
+    public BlogPostViewModel? FeaturedPost { get; init; }
 
-    public IReadOnlyList<HomeRecentPost> RecentPosts { get; init; } = [];
+    public IReadOnlyList<BlogPostViewModel> RecentPosts { get; init; } = [];
 
     /// <summary>Total number of published blog posts — drives the hero stats row.</summary>
     public int TotalPostCount { get; init; }
@@ -25,21 +24,3 @@ public class HomePageViewModel
     /// <summary>Full years spent coding since first picking it up.</summary>
     public int YearsCoding { get; init; }
 }
-
-public record HomeFeaturedPost(
-    string Title,
-    string Summary,
-    string Url,
-    string Filename,
-    DateTime PublishedOn,
-    int ReadingMinutes,
-    IReadOnlyList<BlogTagViewModel> Tags);
-
-public record HomeRecentPost(
-    string Title,
-    string Summary,
-    string Url,
-    string Filename,
-    DateTime PublishedOn,
-    int ReadingMinutes,
-    IReadOnlyList<BlogTagViewModel> Tags);

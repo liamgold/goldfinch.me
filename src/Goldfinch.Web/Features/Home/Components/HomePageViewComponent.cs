@@ -57,35 +57,16 @@ public class HomePageViewComponent : ViewComponent
             .OrderByDescending(p => p.BlogPostDate)
             .ToList();
 
-        HomeFeaturedPost? featured = null;
-        var recent = new List<HomeRecentPost>();
+        BlogPostViewModel? featured = null;
+        var recent = new List<BlogPostViewModel>();
 
         if (allPosts.Count > 0)
         {
-            var top = allPosts[0];
-            var topUrl = (await _urlRetriever.Retrieve(top)).RelativePath;
-            var topTags = await ResolveTags(top.BlogPostTags, languageName);
-            featured = new HomeFeaturedPost(
-                Title: top.BaseContentTitle,
-                Summary: top.BaseContentShortDescription,
-                Url: topUrl,
-                Filename: BlogPostViewModel.FilenameFromUrl(topUrl),
-                PublishedOn: top.BlogPostDate,
-                ReadingMinutes: top.GetEffectiveReadingMinutes(),
-                Tags: topTags);
+            featured = await BuildCard(allPosts[0], languageName);
 
             foreach (var post in allPosts.Skip(1).Take(RecentPostCount))
             {
-                var url = (await _urlRetriever.Retrieve(post)).RelativePath;
-                var tags = await ResolveTags(post.BlogPostTags, languageName);
-                recent.Add(new HomeRecentPost(
-                    Title: post.BaseContentTitle,
-                    Summary: post.BaseContentShortDescription,
-                    Url: url,
-                    Filename: BlogPostViewModel.FilenameFromUrl(url),
-                    PublishedOn: post.BlogPostDate,
-                    ReadingMinutes: post.GetEffectiveReadingMinutes(),
-                    Tags: tags));
+                recent.Add(await BuildCard(post, languageName));
             }
         }
 
@@ -114,6 +95,14 @@ public class HomePageViewComponent : ViewComponent
             years--;
         }
         return System.Math.Max(0, years);
+    }
+
+    private async Task<BlogPostViewModel> BuildCard(Core.ContentTypes.BlogPost post, string languageName)
+    {
+        var card = await BlogPostViewModel.GetViewModelAsync(post, _urlRetriever);
+        card.Tags = await ResolveTags(post.BlogPostTags, languageName);
+
+        return card;
     }
 
     private async System.Threading.Tasks.Task<IReadOnlyList<BlogTagViewModel>> ResolveTags(
