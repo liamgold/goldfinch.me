@@ -2755,9 +2755,6 @@ mark {
   text-transform: none;
   color: var(--fg-muted);
 }
-.arcade__message p {
-  margin: 0;
-}
 .arcade--tilt .arcade__coin {
   display: block;
   width: fit-content;

@@ -28,26 +28,6 @@
           <controlname>Kentico.Administration.NumberInput</controlname>
         </settings>
       </field>
-      <field column="ErrorTitle" columnprecision="0" columnsize="200" columntype="text" enabled="true" guid="61bfcf81-5772-4a12-be18-a3080fd5f9a7" visible="true">
-        <properties>
-          <explanationtextashtml>False</explanationtextashtml>
-          <fieldcaption>Title</fieldcaption>
-          <fielddescriptionashtml>False</fielddescriptionashtml>
-        </properties>
-        <settings>
-          <controlname>Kentico.Administration.TextInput</controlname>
-        </settings>
-      </field>
-      <field column="ErrorText" columnprecision="0" columntype="richtexthtml" enabled="true" guid="6b5d3c64-2649-43b8-aa07-ab75cce27401" visible="true">
-        <properties>
-          <explanationtextashtml>False</explanationtextashtml>
-          <fieldcaption>Text</fieldcaption>
-          <fielddescriptionashtml>False</fielddescriptionashtml>
-        </properties>
-        <settings>
-          <controlname>Kentico.Administration.RichTextEditor</controlname>
-        </settings>
-      </field>
       <schema guid="a233b246-1067-4f55-93bf-6dde29dfa830" name="a233b246-1067-4f55-93bf-6dde29dfa830">
         <properties />
       </schema>
