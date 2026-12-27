@@ -61,6 +61,7 @@ public class BlogTagService : IBlogTagService
             [
                 $"{TaxonomyInfo.OBJECT_TYPE}|all",
                 $"{TagInfo.OBJECT_TYPE}|all",
+                "webpageitem|all",
             ]);
 
             var taxonomyData = await _taxonomyRetriever.RetrieveTaxonomy(BLOG_TAGS_TAXONOMY_NAME, languageName, cancellationToken);

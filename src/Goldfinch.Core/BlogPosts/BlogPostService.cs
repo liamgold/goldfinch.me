@@ -37,6 +37,13 @@ public class BlogPostService : IBlogPostService
     {
         return await _progressiveCache.LoadAsync(async (cs) =>
         {
+            // Preview shows unpublished edits, which don't touch the dependency below.
+            cs.Cached = !_websiteChannelContext.IsPreview;
+            cs.CacheDependency = CacheHelper.GetCacheDependency(
+            [
+                $"webpageitem|byid|{webPageItemID}",
+            ]);
+
             var queryBuilder = new ContentItemQueryBuilder()
                 .ForContentType(BlogPost.CONTENT_TYPE_NAME, queryParameters => queryParameters
                     .ForWebsite(_websiteChannelContext.WebsiteChannelName)
@@ -58,6 +65,11 @@ public class BlogPostService : IBlogPostService
     {
         return await _progressiveCache.LoadAsync(async (cs) =>
         {
+            cs.CacheDependency = CacheHelper.GetCacheDependency(
+            [
+                $"webpageitem|bychannel|{_websiteChannelContext.WebsiteChannelName}|all",
+            ]);
+
             var queryBuilder = new ContentItemQueryBuilder()
                 .ForContentType(BlogPost.CONTENT_TYPE_NAME, queryParameters => queryParameters
                     .ForWebsite(_websiteChannelContext.WebsiteChannelName)
@@ -74,6 +86,11 @@ public class BlogPostService : IBlogPostService
     {
         return await _progressiveCache.LoadAsync(async (cs) =>
         {
+            cs.CacheDependency = CacheHelper.GetCacheDependency(
+            [
+                $"webpageitem|bychannel|{_websiteChannelContext.WebsiteChannelName}|all",
+            ]);
+
             var pageSize = BLOG_LIST_PAGE_SIZE;
             var offSet = pageSize * (pageIndex - 1);
 
@@ -116,6 +133,13 @@ public class BlogPostService : IBlogPostService
     {
         return await _progressiveCache.LoadAsync(async (cs) =>
         {
+            // Preview shows unpublished edits, which don't touch the dependency below.
+            cs.Cached = !_websiteChannelContext.IsPreview;
+            cs.CacheDependency = CacheHelper.GetCacheDependency(
+            [
+                $"webpageitem|bychannel|{_websiteChannelContext.WebsiteChannelName}|all",
+            ]);
+
             var queryBuilder = new ContentItemQueryBuilder()
                 .ForContentType(BlogPost.CONTENT_TYPE_NAME, queryParameters => queryParameters
                     .ForWebsite(_websiteChannelContext.WebsiteChannelName)
