@@ -139,36 +139,29 @@
                 </div>
             </header>
 
-            @{
-                // Decorative code-editor motif. Row widths cycle through a fixed palette.
-                // Colors live in global.css (.motif-col-N) to avoid CSP inline-style violations.
-                var codeColWidths = new[] { 24, 46, 70, 90, 30, 60 };
-            }
-
             <a class="featured-card" href="@Model.FeaturedPost.Url">
-                <div class="featured-card__thumb">
-                    <svg class="featured-card__motif" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid meet" overflow="hidden" aria-hidden="true">
-                        <rect x="0" y="0" width="320" height="220" fill="var(--bg)" stroke="var(--border)" />
-                        <rect x="0" y="0" width="320" height="22" fill="var(--bg-2)" />
-                        <circle cx="12" cy="11" r="4" fill="#f87171" opacity=".7" />
-                        <circle cx="28" cy="11" r="4" fill="#fbbf24" opacity=".7" />
-                        <circle cx="44" cy="11" r="4" fill="#86efac" opacity=".7" />
-                        <text x="64" y="15" class="motif-filename">@(Model.FeaturedPost.Filename.Length > 34 ? Model.FeaturedPost.Filename[..31] + "…" : Model.FeaturedPost.Filename)</text>
-                        @for (var i = 0; i < 9; i++)
-                        {
-                            var lineY = 44 + i * 17;
-                            var take = 2 + (i % 3);
-                            var x = 12;
-                            <g>
-                                <text x="4" y="@lineY" class="motif-linenum">@((i + 1).ToString("00"))</text>
-                                @for (var k = 0; k < take; k++)
+                <div class="featured-card__thumb" aria-hidden="true" data-markdown-exclude>
+                    <div class="editor-window">
+                        <div class="post-card__head">
+                            <span class="post-card__dots"><span></span><span></span><span></span></span>
+                            <span class="post-card__filename">@Model.FeaturedPost.Filename</span>
+                        </div>
+                        <ol class="editor-window__lines">
+                            <li><span class="editor-window__title"><span class="editor-window__mark">#</span> @Model.FeaturedPost.Title</span></li>
+                            <li></li>
+                            @if (Model.FeaturedPostHeadings.Count > 0)
+                            {
+                                foreach (var heading in Model.FeaturedPostHeadings)
                                 {
-                                    <rect x="@(20 + x)" y="@(lineY - 7)" width="@codeColWidths[k]" height="8" class="motif-col-@k" opacity=".35" />
-                                    x += codeColWidths[k] + 6;
+                                    <li><span><span class="editor-window__mark">##</span> @heading</span></li>
                                 }
-                            </g>
-                        }
-                    </svg>
+                            }
+                            else
+                            {
+                                <li><span class="editor-window__excerpt">@Model.FeaturedPost.Excerpt</span></li>
+                            }
+                        </ol>
+                    </div>
                 </div>
                 <div class="featured-card__body">
                     <div class="featured-card__meta">

@@ -11,6 +11,12 @@ public class HomePageViewModel
     /// <summary>The newest post, shown in the large card.</summary>
     public BlogPostViewModel? FeaturedPost { get; init; }
 
+    /// <summary>
+    /// Section headings of the newest post, shown in the card's editor window. Empty when the post
+    /// has too few to make an outline, in which case the window shows the excerpt.
+    /// </summary>
+    public IReadOnlyList<string> FeaturedPostHeadings { get; init; } = [];
+
     public IReadOnlyList<BlogPostViewModel> RecentPosts { get; init; } = [];
 
     /// <summary>Total number of published blog posts — drives the hero stats row.</summary>

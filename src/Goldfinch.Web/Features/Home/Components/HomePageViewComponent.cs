@@ -22,6 +22,11 @@ public class HomePageViewComponent : ViewComponent
     // orphans on the second row.
     private const int RecentPostCount = 8;
 
+    // Fewer headings than this look empty in the latest post's editor window. More than the
+    // maximum make the window taller than the card's text.
+    private const int MinOutlineHeadings = 3;
+    private const int MaxOutlineHeadings = 7;
+
     // First day coding (started college, Sept 2005) — drives the "years coding" stat.
     private static readonly System.DateTime FirstCodingDate = new(2005, 9, 1);
 
@@ -57,11 +62,18 @@ public class HomePageViewComponent : ViewComponent
             .ToList();
 
         BlogPostViewModel? featured = null;
+        IReadOnlyList<string> featuredHeadings = [];
         var recent = new List<BlogPostViewModel>();
 
         if (allPosts.Count > 0)
         {
             featured = await BuildCard(allPosts[0], languageName);
+
+            var headings = await _blogPostService.GetHeadings(allPosts[0]);
+            if (headings.Count >= MinOutlineHeadings)
+            {
+                featuredHeadings = headings.Take(MaxOutlineHeadings).ToList();
+            }
 
             foreach (var post in allPosts.Skip(1).Take(RecentPostCount))
             {
@@ -73,6 +85,7 @@ public class HomePageViewComponent : ViewComponent
         {
             Page = home,
             FeaturedPost = featured,
+            FeaturedPostHeadings = featuredHeadings,
             RecentPosts = recent,
             TotalPostCount = allPosts.Count,
             FirstPostYear = allPosts.Count > 0 ? allPosts.Min(p => p.BlogPostDate).Year : null,
