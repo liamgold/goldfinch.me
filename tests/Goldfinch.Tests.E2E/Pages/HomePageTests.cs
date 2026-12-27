@@ -24,9 +24,9 @@ public class HomePageTests : PlaywrightTestBase
         // Arrange & Act
         await Page!.GotoAsync(BaseUrl);
 
-        // Assert - Just verify a title exists, don't check specific text
+        // Assert - The title comes from the CMS, so only check that it names the site
         var title = await Page.TitleAsync();
-        Assert.False(string.IsNullOrWhiteSpace(title), "Page should have a title");
+        Assert.Contains("Liam Goldfinch", title);
     }
 
     [Fact]

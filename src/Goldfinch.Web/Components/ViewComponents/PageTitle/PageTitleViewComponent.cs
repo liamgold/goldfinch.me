@@ -31,8 +31,9 @@ public class PageTitleViewComponent : ViewComponent
 
         var seoPageFields = await _contentRetriever.RetrieveCurrentPage<SeoPageFields>();
 
-        var pageTitle = page.ContentTypeName.Equals(Home.CONTENT_TYPE_NAME)
-            ? ".NET Developer · Liam Goldfinch"
+        // The home page's SEO title already includes the site name.
+        var pageTitle = page.ContentTypeName.Equals(Home.CONTENT_TYPE_NAME) && !string.IsNullOrWhiteSpace(seoPageFields.SeoTitle)
+            ? seoPageFields.SeoTitle
             : $"{seoPageFields.MetaTitle} · Liam Goldfinch";
 
         var viewModel = new PageTitleViewModel
