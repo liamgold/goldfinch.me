@@ -9,6 +9,7 @@ using CMS.Helpers;
 using CMS.Websites;
 using CMS.Websites.Routing;
 
+using Goldfinch.Core.BlogPosts;
 using Goldfinch.Core.Caching;
 using Goldfinch.Core.ContentTypes;
 using Goldfinch.Core.Extensions;
@@ -43,7 +44,7 @@ public class SitemapService : ISitemapService
         {
             cs.CacheDependency = CacheHelper.GetCacheDependency(
             [
-                $"webpageitem|bychannel|Goldfinch|all",
+                $"webpageitem|bychannel|{_websiteChannelContext.WebsiteChannelName}|all",
             ]);
 
             return await GetSitemapNodes();
@@ -70,9 +71,7 @@ public class SitemapService : ISitemapService
         var pages = await _executor.GetMappedWebPageResult<IWebPageFieldsSource>(builder);
 
         var blogPostCount = pages.OfType<BlogPost>().Count();
-        // Must match BlogListController.PostsPerPage so paginated URLs agree with what the controller serves.
-        const int blogPostPageSize = 8;
-        var blogPostPageCount = (int)Math.Ceiling((double)blogPostCount / blogPostPageSize);
+        var blogPostPageCount = (int)Math.Ceiling((double)blogPostCount / BlogListConstants.PAGE_SIZE);
 
         foreach (var page in pages)
         {

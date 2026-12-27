@@ -1,3 +1,4 @@
+@using Goldfinch.Core.SiteStats
 @using Goldfinch.Web.Features.Home
 @model HomePageViewModel
 
@@ -61,7 +62,7 @@
                     }
                     else
                     {
-                        <p>Principal Systems Engineer at <a href="/about">IDHL</a>, Kentico MVP since 2022. Long-form notes on Xperience by Kentico, the .NET ecosystem, and the tooling I use to ship.</p>
+                        <p>@Author.JOB_TITLE at <a href="/about">@Author.EMPLOYER</a>, Kentico MVP since @SiteStats.FirstMvpYear. Long-form notes on Xperience by Kentico, the .NET ecosystem, and the tooling I use to ship.</p>
                     }
                 </div>
 
@@ -134,8 +135,7 @@
             <header class="section-header">
                 <div class="section-header__body">
                     <span class="section-header__n" data-markdown-exclude>// 01</span>
-                    <h2>Featured post</h2>
-                    <p class="section-header__sub mono">Pinned. Start here.</p>
+                    <h2>Latest post</h2>
                 </div>
             </header>
 
@@ -169,7 +169,6 @@
                             </g>
                         }
                     </svg>
-                    <span class="featured-card__pin mono" data-markdown-exclude><icon name="pin" size="12" /> Pinned post</span>
                 </div>
                 <div class="featured-card__body">
                     <div class="featured-card__meta">

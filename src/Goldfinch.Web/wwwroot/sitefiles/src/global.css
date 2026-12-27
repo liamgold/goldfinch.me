@@ -980,25 +980,6 @@ h1.hero-h1 {
 .motif-col-3 { fill: var(--fg-dim); }
 .motif-col-4 { fill: var(--accent); }
 .motif-col-5 { fill: var(--fg-muted); }
-.featured-card__pin {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent-hot);
-  background: var(--accent-soft);
-  border: 1px solid var(--accent-ring);
-  border-radius: 999px;
-}
 .featured-card__body {
   padding: 36px;
   display: flex;

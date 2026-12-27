@@ -8,10 +8,10 @@ using CMS.Websites;
 using Goldfinch.Core.BlogPosts;
 using Goldfinch.Core.ContentTypes;
 using Goldfinch.Core.SEO;
-using Goldfinch.Core.SEO.Constants;
 using Goldfinch.Core.Site;
 using Goldfinch.Web.Features.BlogDetail;
 using Goldfinch.Web.Features.BlogList;
+using Goldfinch.Web.Features.SEO;
 
 using Kentico.Content.Web.Mvc;
 using Kentico.Content.Web.Mvc.Routing;
@@ -84,24 +84,7 @@ public class BlogDetailController : Controller
 
     private string GetSchema(BlogPostViewModel viewModel)
     {
-        var author = new Person
-        {
-            Name = "Liam Goldfinch",
-            Url = new Uri($"{SiteConstants.SITE_URL}/"),
-            SameAs = SocialProfiles.All.Select(url => new Uri(url)).ToList(),
-            HasOccupation = new Occupation
-            {
-                Name = "Principal Systems Engineer",
-                OccupationLocation = new City
-                {
-                    Name = "Leeds, UK"
-                }
-            },
-            WorksFor = new Organization
-            {
-                Name = "IDHL"
-            }
-        };
+        var author = AuthorSchema.Create();
 
         var blogPostUrl = new Uri($"{SiteConstants.SITE_URL}{Url.Content(viewModel.Url)}");
 
