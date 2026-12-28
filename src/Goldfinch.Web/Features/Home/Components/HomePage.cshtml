@@ -2,130 +2,63 @@
 @using Goldfinch.Web.Features.Home
 @model HomePageViewModel
 
-@functions {
-    @* Launch toggle: now.md side panel is hidden at launch. Uncomment the aside
-       in the hero markup + restore this data + swap hero-grid--solo for --with-now.
-       TODO: Move "Now" rows into CMS (either a repeater field on Home or a JSON file).
-    (string Label, string Value, string? Sub)[] nowRows = new[]
-    {
-        ("Reading",     "Designing Data-Intensive Applications",     (string?)"Martin Kleppmann"),
-        ("Shipping",    "Stripe provider for Xperience",             "tagging v0.3 next week"),
-        ("Playing with","Claude Code agents in .NET repos",          "automating smoke tests"),
-        ("Listening",   "Software Engineering Daily",                "episode: LLM-assisted refactors"),
-    };
-    *@
-
-    @* "Browse by topic" data is hidden with its section until taxonomy is
-       wired up. Restore this array + uncomment the section below.
-    (string Slug, string Label, int Count)[] topicTags = new[]
-    {
-        ("xperience",   "Xperience",     8),
-        ("saas",        "Kentico SaaS",  3),
-        ("umbraco",     "Umbraco",       2),
-        ("ai",          "AI tooling",    3),
-        ("open-source", "Open source",   3),
-        (".net",        ".NET",          2),
-        ("commerce",    "Commerce",      2),
-        ("security",    "Security",      1),
-    };
-    *@
-}
-
 @section schema {
     @* no-op — home doesn't emit structured data yet *@
 }
 
 <div class="fadeup">
     <section class="hero">
-        @* now.md side panel is hidden at launch — restore --with-now class
-           + uncomment the <aside> block below when a content source is ready. *@
-        <div class="hero-grid hero-grid--solo">
+        <div class="hero-prompt mono" data-markdown-exclude><span class="dollar">$ </span>whoami</div>
+        <h1 class="hero-h1 mono">
+            @if (!string.IsNullOrWhiteSpace(Model.Page?.Heading))
+            {
+                @Model.Page.Heading
+            }
+            else
+            {
+                <text>Liam Goldfinch.</text>
+            }
+            <br />
+            <span class="line-muted">writing about </span><span class="line-accent">Kentico</span><span class="line-muted"> &amp; </span><span class="line-accent">.NET</span><span class="cursor"></span>
+        </h1>
+
+        <div class="hero-lede">
+            @if (!string.IsNullOrWhiteSpace(Model.Page?.MainContent))
+            {
+                @Html.Raw(Model.Page.MainContent)
+            }
+            else
+            {
+                <p>@Author.JOB_TITLE at <a href="/about">@Author.EMPLOYER</a>, Kentico MVP since @SiteStats.FirstMvpYear. Long-form notes on Xperience by Kentico, the .NET ecosystem, and the tooling I use to ship.</p>
+            }
+        </div>
+
+        <div class="hero-buttons">
+            <a class="btn btn--primary" href="/blog"><icon name="book" size="15" /> <span>Read the blog</span></a>
+            <a class="btn" href="/about"><icon name="user" size="15" /> <span>About me</span></a>
+            <a class="btn" href="/speaking"><icon name="mic" size="15" /> <span>Speaking</span></a>
+        </div>
+
+        <div class="hero-stats">
             <div>
-                <div class="hero-prompt mono" data-markdown-exclude><span class="dollar">$ </span>whoami</div>
-                <h1 class="hero-h1 mono">
-                    @if (!string.IsNullOrWhiteSpace(Model.Page?.Heading))
-                    {
-                        @Model.Page.Heading
-                    }
-                    else
-                    {
-                        <text>Liam Goldfinch.</text>
-                    }
-                    <br />
-                    <span class="line-muted">writing about </span><span class="line-accent">Kentico</span><span class="line-muted"> &amp; </span><span class="line-accent">.NET</span><span class="cursor"></span>
-                </h1>
-
-                <div class="hero-lede">
-                    @if (!string.IsNullOrWhiteSpace(Model.Page?.MainContent))
-                    {
-                        @Html.Raw(Model.Page.MainContent)
-                    }
-                    else
-                    {
-                        <p>@Author.JOB_TITLE at <a href="/about">@Author.EMPLOYER</a>, Kentico MVP since @SiteStats.FirstMvpYear. Long-form notes on Xperience by Kentico, the .NET ecosystem, and the tooling I use to ship.</p>
-                    }
-                </div>
-
-                <div class="hero-buttons">
-                    <a class="btn btn--primary" href="/blog"><icon name="book" size="15" /> <span>Read the blog</span></a>
-                    <a class="btn" href="/about"><icon name="user" size="15" /> <span>About me</span></a>
-                    <a class="btn" href="/speaking"><icon name="mic" size="15" /> <span>Speaking</span></a>
-                </div>
-
-                <div class="hero-stats">
-                    <div>
-                        <div class="hero-stats__value mono">@Model.YearsCoding.ToString("00")y</div>
-                        <span class="hero-stats__label mono">years coding</span>
-                    </div>
-                    @if (Model.FirstPostYear.HasValue)
-                    {
-                        <div>
-                            <div class="hero-stats__value mono">@Model.FirstPostYear.Value</div>
-                            <span class="hero-stats__label mono">blogging since</span>
-                        </div>
-                    }
-                    <div>
-                        <div class="hero-stats__value mono">@Model.KenticoMvpCount.ToString("00")×</div>
-                        <span class="hero-stats__label mono">Kentico MVP</span>
-                    </div>
-                    <div>
-                        <div class="hero-stats__value mono">@Model.TotalPostCount.ToString("00")</div>
-                        <span class="hero-stats__label mono">posts published</span>
-                    </div>
-                </div>
+                <div class="hero-stats__value mono">@Model.YearsCoding.ToString("00")y</div>
+                <span class="hero-stats__label mono">years coding</span>
             </div>
-
-            @*
-            <aside class="now-panel">
-                <div class="now-panel__head">
-                    <span class="post-card__dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                    <span class="now-panel__filename mono">now.md</span>
-                    <span class="now-panel__updated mono">updated 2d ago</span>
+            @if (Model.FirstPostYear.HasValue)
+            {
+                <div>
+                    <div class="hero-stats__value mono">@Model.FirstPostYear.Value</div>
+                    <span class="hero-stats__label mono">blogging since</span>
                 </div>
-                <div class="now-panel__body">
-                    <div class="now-panel__title mono">
-                        <span class="hash">#</span>
-                        <span>What I'm doing now</span>
-                    </div>
-                    <p class="now-panel__lede">A snapshot, not a timeline.</p>
-                    <ul class="now-list">
-                        @foreach (var row in nowRows)
-                        {
-                            <li class="now-list__row">
-                                <div class="now-list__label">@row.Label</div>
-                                <div>
-                                    <div class="now-list__value">@row.Value</div>
-                                    @if (!string.IsNullOrWhiteSpace(row.Sub))
-                                    {
-                                        <div class="now-list__sub">// @row.Sub</div>
-                                    }
-                                </div>
-                            </li>
-                        }
-                    </ul>
-                </div>
-            </aside>
-            *@
+            }
+            <div>
+                <div class="hero-stats__value mono">@Model.KenticoMvpCount.ToString("00")×</div>
+                <span class="hero-stats__label mono">Kentico MVP</span>
+            </div>
+            <div>
+                <div class="hero-stats__value mono">@Model.TotalPostCount.ToString("00")</div>
+                <span class="hero-stats__label mono">posts published</span>
+            </div>
         </div>
     </section>
 
@@ -207,30 +140,4 @@
             </div>
         </section>
     }
-
-    @* "Browse by topic" hidden until a Tag content type is wired up — the
-       chips currently link to /blog?tag=slug, which no-ops. Restore the
-       topicTags data + this section together when taxonomy lands.
-    <section class="container">
-        <header class="section-header">
-            <div class="section-header__body">
-                <span class="section-header__n" data-markdown-exclude>// 03</span>
-                <h2>Browse by topic</h2>
-                <p class="section-header__sub mono">Filter the archive by topic.</p>
-            </div>
-        </header>
-        <div class="topic-chips">
-            @foreach (var tag in topicTags)
-            {
-                <a class="tag-chip mono" href="/blog?tag=@tag.Slug">
-                    <span class="tag-chip__hash">#</span>
-                    <span>@tag.Label</span>
-                    <span class="tag-chip__count mono">@tag.Count</span>
-                </a>
-            }
-        </div>
-    </section>
-    *@
-
-
 </div>
